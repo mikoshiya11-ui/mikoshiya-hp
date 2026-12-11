@@ -39,13 +39,13 @@
 .sv2-steps h3{margin:4px 0 0;font-size:1.1rem;font-weight:800;line-height:1.35;word-break:keep-all;overflow-wrap:anywhere}
 .sv2-steps p{margin:8px 0 0;color:#CBD7E6;font-size:.8rem;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
 .sv2-work{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,3fr);align-items:center;gap:32px;margin-top:20px}
-.sv2-work-media{position:relative;isolation:isolate;display:block;aspect-ratio:2.9/1;overflow:hidden;border:1px solid rgba(151,190,225,.4);border-radius:8px;color:#fff;text-decoration:none;transition:border-color .2s}
+.sv2-work-media{position:relative;isolation:isolate;display:block;aspect-ratio:2.9/1;overflow:hidden;border:1px solid rgba(151,190,225,.4);border-radius:8px;color:#0A1F3D;text-decoration:none;transition:border-color .2s}
 .sv2-work-media:hover,.sv2-work-media:focus-visible{border-color:var(--gold)}
-.sv2-work-media img{position:absolute;z-index:-2;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 28%}
-.sv2-work-media:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(5,14,28,.92) 0%,rgba(5,14,28,.7) 38%,rgba(5,14,28,0) 68%)}
+.sv2-work-media img{position:absolute;z-index:-2;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 16%}
+.sv2-work-media:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.74) 28%,rgba(255,255,255,0) 50%)}
 .sv2-work-label{position:absolute;left:28px;bottom:24px;display:grid;grid-template-columns:auto auto;align-items:baseline;gap:8px 14px;font-size:clamp(1.4rem,2.4vw,2.1rem);font-weight:800;line-height:1.25}
 .sv2-work-label b{font-weight:inherit}
-.sv2-work-num{padding-bottom:3px;border-bottom:3px solid var(--cyan)}
+.sv2-work-num{padding-bottom:3px;border-bottom:3px solid #0B7FB0}
 .sv2-work-label small{grid-column:2;font-size:1rem;font-weight:600}
 .sv2-work-side p{margin:0;color:#E6EDF6;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
 .sv2-btn{display:flex;align-items:center;justify-content:center;gap:24px;width:min(100%,240px);min-height:52px;margin-top:18px;padding:8px 20px;border:2px solid var(--gold);border-radius:4px;color:var(--gold);font-weight:700;text-decoration:none;transition:background .2s,color .2s}
@@ -60,7 +60,6 @@
 .sv2-wave{display:block;width:100%;height:90px;margin-top:20px;fill:none;stroke:var(--cyan);stroke-width:1.2;opacity:.45}
 .sv2-wave path{vector-effect:non-scaling-stroke}
 @media(min-width:1024px){
- .service-v2 .tv1-side{background:linear-gradient(180deg,rgba(5,13,26,.94) 0%,rgba(5,13,26,.94) 55%,rgba(5,13,26,.86) 68%,rgba(5,13,26,.5) 78%,rgba(5,13,26,.45) 88%,rgba(5,13,26,.8) 100%),url(top-nav-bg-v3.webp) center bottom/cover no-repeat #050D1A}
 }
 /* 左ナビを除いた幅が狭い間は、文字を読める大きさに保って詰める */
 @media(min-width:1024px) and (max-width:1279px){
@@ -109,9 +108,12 @@
  .sv2-card{padding:18px}
  .sv2-card svg{width:68px;height:68px}
  .sv2-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
- .sv2-work-media{aspect-ratio:16/9}
- .sv2-work-media:before{background:linear-gradient(0deg,rgba(5,14,28,.92) 0%,rgba(5,14,28,.55) 42%,rgba(5,14,28,0) 72%)}
- .sv2-work-label{left:18px;bottom:16px}
+ /* せまい画面は TOP のカードと同じく、絵の下に文字 */
+ .sv2-work-media{aspect-ratio:auto;background:#0B2038;color:#fff}
+ .sv2-work-media:before{display:none}
+ .sv2-work-media img{position:static;height:auto;aspect-ratio:16/9;object-position:50% 0}
+ .sv2-work-label{position:static;justify-content:start;padding:14px 16px 16px}
+ .sv2-work-num{border-bottom-color:var(--cyan)}
  .sv2-btn{margin-inline:auto}
  .sv2-work-side p{text-align:center}
 }

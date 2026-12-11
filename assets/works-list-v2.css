@@ -18,7 +18,8 @@
 .wl-card{display:grid;grid-template-columns:minmax(0,56fr) minmax(0,44fr);overflow:hidden;border:1px solid rgba(151,190,225,.34);border-radius:8px;background:linear-gradient(135deg,#0D2747 0%,#071527 100%)}
 .wl-rev{grid-template-columns:minmax(0,44fr) minmax(0,56fr)}
 .wl-rev .wl-media{order:2}
-.wl-media{position:relative;display:block;min-height:320px;background:var(--navy)}
+/* 絵の比は 2.14:1 より横長にしない（02 の部品 4 つと頭が切れないように） */
+.wl-media{position:relative;display:block;align-self:stretch;justify-self:stretch;aspect-ratio:2.14/1;background:var(--navy)}
 .wl-media img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover}
 .wl-body{display:flex;flex-direction:column;justify-content:center;padding:26px 32px}
 .wl-title{display:flex;align-items:baseline;gap:20px}
@@ -58,12 +59,12 @@
 .wl-contact p{margin:0;text-align:center;font-size:clamp(1.02rem,1.6vw,1.35rem);font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
 .wl-contact .wl-btn{width:200px;margin:0}
 @media(min-width:1024px){
- .works-v2 .tv1-side{background:linear-gradient(180deg,rgba(5,13,26,.94) 0%,rgba(5,13,26,.94) 55%,rgba(5,13,26,.86) 68%,rgba(5,13,26,.5) 78%,rgba(5,13,26,.45) 88%,rgba(5,13,26,.8) 100%),url(top-nav-bg-v3.webp) center bottom/cover no-repeat #050D1A}
 }
-/* 左ナビを除いた幅が狭い間は、チップを 2 列にして文字を読める大きさに保つ */
+/* 左ナビを除いた幅が狭い間は、絵の下に文字を置く（横に並べると絵の人や部品が切れるため） */
 @media(min-width:1024px) and (max-width:1279px){
+ .wl-card,.wl-rev{grid-template-columns:minmax(0,1fr)}
+ .wl-rev .wl-media{order:0}
  .wl-body{padding:22px 24px}
- .wl-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:1023px){
  .wl-inner{width:calc(100% - 44px)}
@@ -72,7 +73,7 @@
  .wl-hero:before{display:none}
  .wl-card,.wl-rev{grid-template-columns:minmax(0,1fr)}
  .wl-rev .wl-media{order:0}
- .wl-media{min-height:0;aspect-ratio:16/9}
+ .wl-media{aspect-ratio:16/9}
  .tv2-strength-list{grid-template-columns:1fr}
  .tv2-strength-list li+li{border-left:0;border-top:1px solid rgba(151,190,225,.22)}
  .tv2-strength-art{width:min(46%,220px)}
@@ -101,4 +102,7 @@
  .wl-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(prefers-reduced-motion:reduce){.wl-btn{transition:none}}
-#work-03 .wl-media img{object-position:center top}
+/* 絵の切れる位置（TOP のカードと同じ） */
+#work-01 .wl-media img{object-position:center 30%}
+#work-02 .wl-media img{object-position:center 14%}
+#work-03 .wl-media img{object-position:center 55%}
