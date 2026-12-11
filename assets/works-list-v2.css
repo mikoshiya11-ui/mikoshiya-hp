@@ -126,3 +126,5 @@
 .tv2-strength-list li+li{border-color:#C9DDEF}
 .tv2-strength-art{color:#6FA8DC;opacity:.6}
 .tv2-strength-label{color:#0B6AA8}
+/* HERO の高さを 4 ページでそろえる（PC は 440px・見出しの位置も同じ） */
+@media(min-width:1024px){.wl-hero{height:440px;container-type:inline-size}.wl-hero:before{background:linear-gradient(90deg,#F2F8FE 34%,rgba(242,248,254,.85) 44%,rgba(242,248,254,0) 60%),linear-gradient(0deg,#E6F1FB 0%,rgba(230,241,251,0) 14%)}.wl-hero-img{width:66%;object-position:100% 22%}.wl-hero-inner{box-sizing:border-box;height:100%;padding:40px 0 0}.wl-hero-inner>p{max-width:calc(42cqw - max(24px,(100cqw - 1320px)/2))}.wl-hero h1{margin-top:16px;font-size:clamp(2.8rem,4.4vw,4.2rem)}.wl-catch{margin-top:18px;font-size:clamp(1.35rem,2.2vw,2.2rem)}.wl-lead{margin-top:12px;font-size:clamp(.9rem,1.1vw,1rem)}}

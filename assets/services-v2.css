@@ -139,3 +139,5 @@
 .sv2-steps li:after{border-color:#0B6AA8}
 .sv2-steps svg{stroke:#0B6AA8}
 .sv2-btn-solid:hover,.sv2-btn-solid:focus-visible{border-color:#0A1F3D;background:#0A1F3D;color:#fff}
+/* HERO の高さを 4 ページでそろえる（PC は 440px・見出しの位置も同じ） */
+@media(min-width:1024px){.sv2-hero{height:440px;container-type:inline-size}.sv2-hero:before{background:linear-gradient(90deg,#F2F8FE 34%,rgba(242,248,254,.85) 44%,rgba(242,248,254,0) 60%),linear-gradient(0deg,#E6F1FB 0%,rgba(230,241,251,0) 14%)}.sv2-hero-img{width:66%;object-position:100% 30%}.sv2-hero-inner{box-sizing:border-box;height:100%;padding:40px 0 0}.sv2-hero-inner>p{max-width:calc(42cqw - max(24px,(100cqw - 1320px)/2))}.sv2-hero h1{margin-top:16px;font-size:clamp(2.8rem,4.4vw,4.2rem)}.sv2-catch{margin-top:18px;font-size:clamp(1.35rem,2.2vw,2.2rem)}.sv2-lead{margin-top:12px;font-size:clamp(.9rem,1.1vw,1rem)}}
