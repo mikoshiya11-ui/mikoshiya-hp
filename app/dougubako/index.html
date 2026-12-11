@@ -221,7 +221,7 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 <p class="lead">書いたそばから残ります。コピーして、ほかのアプリに貼り付けられます。</p>
 <div class="card">
 <div class="bar"><button class="btn pri" id="mnew">＋ 新しいメモ</button><span class="sp"></span><button class="btn" id="mcp">コピー</button><button class="btn" id="mdel">削除</button></div>
-<textarea id="mtext" aria-label="メモ" placeholder="ここに書きます"></textarea>
+<textarea id="mtext" aria-label="メモ" placeholder="ここに書きます。書いたそばから残ります。"></textarea>
 <p class="note">メモはこの端末のブラウザの中だけに残り、どこにも送りません。ブラウザの記録を消すと、メモも消えます。</p>
 </div>
 <div class="card"><div class="bar"><b>メモの一覧</b><span class="sp"></span><small id="mcount"></small></div><ul id="mlist"></ul></div>
@@ -305,7 +305,9 @@ $('#treset').addEventListener('click',()=>{T.run=false;T.acc=0;T.laps=[];tick()}
 $('#lapcp').addEventListener('click',e=>copy('番号\tラップ\t合計\n'+T.laps.map((t,i)=>`${i+1}\t${tf(t-(i?T.laps[i-1]:0))}\t${tf(t)}`).join('\n'),e.currentTarget));
 
 let M=ld('dougu.memo.v1',null),cur=ld('dougu.memo.cur',null);
-if(!Array.isArray(M)){M=[{id:'start',text:'使い方\nここに書いたことは、この端末だけに残ります。\n上の「コピー」を押すと、ほかのアプリに貼り付けられます。',t:Date.now()}];sv('dougu.memo.v1',M)}
+const SEED='使い方\nここに書いたことは、この端末だけに残ります。\n上の「コピー」を押すと、ほかのアプリに貼り付けられます。';
+if(!Array.isArray(M))M=[];
+if(M.some(m=>m.id==='start'&&m.text===SEED)){M=M.filter(m=>!(m.id==='start'&&m.text===SEED));sv('dougu.memo.v1',M)}
 const mt=$('#mtext'),msave=()=>sv('dougu.memo.v1',M);
 function mlist(){$('#mlist').innerHTML=M.length?M.map(m=>`<li><button data-id="${esc(m.id)}" aria-current="${m.id===cur}"><b>${esc(m.text.split('\n')[0].trim()||'（空のメモ）')}</b><small>${new Date(m.t).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}</small></button></li>`).join(''):'<li class="note">まだメモはありません。</li>';$('#mcount').textContent=M.length+' 件';$('#mdel').disabled=!M.some(m=>m.id===cur)}
 function mpick(id){cur=id;sv('dougu.memo.cur',cur);const m=M.find(x=>x.id===id);mt.value=m?m.text:'';disarm();mlist()}
