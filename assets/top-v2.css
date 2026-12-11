@@ -1,18 +1,14 @@
 /* TOP v2 — desktop one-screen layout */
 .tv1-side{display:none}
-.tv1-hero{position:relative;isolation:isolate;overflow:hidden;min-height:620px;background:#03101D;border-bottom:1px solid rgba(123,196,255,.26)}
-.tv2-approved-visual{position:absolute;z-index:-3;inset:0;display:block;width:100%;max-width:none;height:100%;object-fit:cover;object-position:center 30%;filter:saturate(1.03) contrast(1.02)}
-.tv2-hero-video{display:none}
-.tv1-hero:before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(90deg,rgba(3,16,29,.84) 0%,rgba(3,16,29,.76) 22%,rgba(3,16,29,.56) 36%,rgba(3,16,29,.2) 48%,transparent 58%)}
-.tv1-hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(0,8,17,.1),transparent 62%,rgba(1,10,20,.22))}
-.tv1-hero-copy{position:relative;z-index:1;max-width:560px;padding:96px 0 40px 40px}
-.tv1-hero h1{margin:0;font-size:1rem;line-height:1}
-.tv1-hero h1{width:fit-content}
-.tv1-hero h1 img{display:block;width:520px;height:auto;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
-.tv1-hero-tag{display:flex;align-items:center;gap:.7em;margin-top:18px;font-size:1.2rem;font-weight:700;line-height:1.4;letter-spacing:.14em;color:#fff;white-space:nowrap;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-.tv1-hero-tag:before,.tv1-hero-tag:after{content:"";flex:1;height:2px;background:rgba(255,255,255,.75);box-shadow:0 1px 6px rgba(0,0,0,.6)}
-.tv1-lead{margin:24px 0 0;font-size:1.05rem;line-height:1.9;font-weight:600;letter-spacing:.04em;color:#E6EDF6;text-shadow:0 2px 12px rgba(0,0,0,.75)}
-.tv1-cta{display:inline-flex;align-items:center;justify-content:space-between;min-width:228px;margin-top:28px;padding:10px 22px;border:2px solid var(--gold);background:rgba(3,16,29,.48);box-shadow:0 0 0 1px rgba(255,209,42,.08) inset;color:var(--gold);font-weight:700;letter-spacing:.08em;text-decoration:none;transition:background .2s,color .2s}
+.tv1-hero{position:relative;isolation:isolate;overflow:hidden;background:#03101D;border-bottom:1px solid rgba(123,196,255,.26)}
+.tv3-visual,.tv3-visual img{display:block;width:100%;max-width:none}
+.tv1-hero-copy{position:relative;z-index:1}
+/* 会社名の h1 は、ヘッダーと左ナビにロゴが見えているので画面には出さず、検索と読み上げ用に残す */
+.tv1-hero .tv3-name{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tv3-copy{margin:0;font:700 2rem/1.4 "Yu Mincho","Hiragino Mincho ProN",serif;letter-spacing:.04em}
+.tv3-copy em{font-style:normal;color:var(--gold)}
+.tv1-lead{margin:24px 0 0;font-size:1.05rem;line-height:1.9;font-weight:600;letter-spacing:.04em;color:#E6EDF6}
+.tv1-cta{display:inline-flex;align-items:center;justify-content:space-between;min-width:228px;margin-top:28px;padding:10px 22px;border:2px solid var(--gold);background:rgba(3,16,29,.48);color:var(--gold);font-weight:700;letter-spacing:.08em;text-decoration:none;transition:background .2s,color .2s}
 .tv1-cta:hover,.tv1-cta:focus-visible{background:var(--gold);color:var(--navy)}
 .tv1-works{min-height:381px;padding:10px 0 38px;background:var(--deep);overflow:hidden}
 .tv1-works-inner{width:calc(100% - 88px);margin:0 auto}
@@ -92,13 +88,15 @@
   .tv1-side-sns a{display:grid;place-items:center;width:44px;height:44px;color:#fff}
   .tv1-side-sns a:hover,.tv1-side-sns a:focus-visible{color:var(--gold)}
   .tv1-side-foot p{margin:20px 0 0;color:var(--slate);font-size:.8rem;line-height:1.8}
-  .tv2-hero-video{position:absolute;z-index:-3;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center 100%;filter:saturate(1.03) contrast(1.02)}
-  .tv1-hero h1{transition:opacity .5s,visibility .5s}
-  .tv1-hero:before{transition:opacity .5s}
-  .tv1-hero.is-still h1{opacity:0;visibility:hidden}
-  .tv1-hero-copy:before{content:"";position:absolute;z-index:-1;left:0;bottom:-20px;width:520px;height:340px;background:linear-gradient(90deg,rgba(3,16,29,.88) 0%,rgba(3,16,29,.78) 55%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 60px);mask-image:linear-gradient(180deg,transparent,#000 60px);opacity:0;transition:opacity .5s;pointer-events:none}
-  .tv1-hero.is-still .tv1-hero-copy:before{opacity:1}
-  .tv1-hero.is-still:before{opacity:0}
+  /* HERO：1 枚の絵。文字は左の空の上（紺）。object-position の縦は、横に広い画面でも 5 人の頭が切れない位置 */
+  .tv3-visual{position:absolute;z-index:-3;inset:0}
+  .tv3-visual img{height:100%;object-fit:cover;object-position:center 14%}
+  .tv1-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse 36% 40% at 20% 4%,rgba(255,255,255,.72) 50%,transparent 100%),linear-gradient(90deg,rgba(255,255,255,.4) 0,rgba(255,255,255,.3) 18%,transparent 29%)}
+  .tv1-hero-copy{padding:clamp(28px,5vh,60px) 0 24px 40px}
+  .tv3-copy{width:max-content;font-size:clamp(1.85rem,2.75vw,4rem);line-height:1.36;color:#0A1F3D}
+  .tv3-copy em{color:#854E00}
+  .tv1-lead{margin-top:clamp(12px,2.2vh,24px);color:#0A1F3D}
+  .tv1-cta{margin-top:clamp(12px,2.4vh,26px);border-color:#0A1F3D;background:#0A1F3D;color:#fff}
   .tv1-hero{height:auto;min-height:0}
   .tv1-works{height:auto;min-height:0}
   .tv1-card a{min-height:clamp(132px,18.67vh,168px)}
@@ -111,22 +109,19 @@
   .tv1-side-foot{padding-top:12px}
   .tv1-side-foot:before{margin-bottom:8px}
   .tv1-side-foot p{margin-top:6px}
-  .tv1-hero-copy{padding-top:52px}
-  .tv1-hero h1 img{width:430px}
-  .tv1-hero-tag{margin-top:14px;font-size:1rem}
   .tv1-lead{font-size:.92rem;line-height:1.7}
-  .tv1-cta{margin-top:14px}
   .tv1-works-head h2{font-size:1.65rem}
 }
 
 @media(max-width:1023px){
   body.top-v2 .site-brand{flex:none;width:216px;min-width:0;height:54px;background:url(company-logo-v8-480w.webp) left center/contain no-repeat}
   body.top-v2 .site-brand img{display:none}
-  .tv1-hero{min-height:720px;padding-top:72px}
-  .tv2-approved-visual{object-position:58% center}
-  .tv1-hero:before{background:linear-gradient(180deg,rgba(3,16,29,.9) 0%,rgba(3,16,29,.6) 48%,rgba(3,16,29,.12) 100%)}
-  .tv1-hero-copy{padding:78px 22px 40px}
-  .tv1-hero h1 img{width:min(520px,74vw)}
+  /* HERO：同じ絵の右側（5 人）をヘッダーの下に帯で置き、文字はその下の紺地へ */
+  .tv1-hero{padding-top:72px}
+  .tv3-visual{overflow:hidden}
+  .tv3-visual img{height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 12%}
+  .tv1-hero-copy{padding:32px 22px 40px}
+  .tv3-copy{font-size:2.6rem}
   .tv1-works-inner{width:calc(100% - 44px)}
   .tv1-cards{grid-template-columns:1fr}
   .tv2-strength-inner{width:calc(100% - 44px)}
@@ -137,11 +132,11 @@
 
 @media(max-width:650px){
   body.top-v2 .site-brand{width:200px;height:50px}
-  .tv1-hero{min-height:640px;padding-top:66px}
-  .tv1-hero-copy{padding:62px 18px 36px}
-  .tv1-hero h1 img{width:260px}
-  .tv1-hero-tag{margin-top:9px;font-size:.66rem;letter-spacing:.08em;gap:.5em}
-  .tv1-lead{font-size:.95rem;line-height:1.8}
+  .tv1-hero{padding-top:66px}
+  .tv3-visual img{aspect-ratio:4/3}
+  .tv1-hero-copy{padding:24px 18px 32px}
+  .tv3-copy{font-size:clamp(1.6rem,8vw,2.4rem)}
+  .tv1-lead{margin-top:18px;font-size:.95rem;line-height:1.8}
   .tv1-works{padding:28px 0 46px}
   .tv1-works-inner{width:calc(100% - 36px)}
   .tv1-works-head{flex-wrap:wrap;gap:12px}
@@ -157,43 +152,32 @@
   .tv2-strength-list li{padding:14px 18px 16px}
   .tv2-strength-list h3{font-size:1.45rem}
   .tv2-strength-message{display:block;margin:4px 18px 0;font-size:.95rem;line-height:1.7;white-space:normal}
-  /* スマホ HERO：主人公の顔を上、ロゴ・コピー・CTA をその下へ（PC の構図は再現しない） */
-  .tv1-hero{min-height:0}
-  .tv2-approved-visual{top:66px;right:auto;bottom:auto;left:50%;width:140%;height:auto;transform:translateX(-55%)}
-  .tv1-hero:before{background:linear-gradient(180deg,rgba(3,16,29,.1) 0,rgba(3,16,29,.05) calc(66px + 42vw),rgba(3,16,29,.82) calc(66px + 62vw),#03101D calc(66px + 78vw))}
-  .tv1-hero-copy{padding:54vw 18px 32px}
   /* 強み帯：日本語の文節で折り返す */
   .tv2-strength-list h3,.tv2-strength-list li>p:last-child,.tv2-strength-message{word-break:auto-phrase;line-break:strict;text-wrap:pretty}
 }
 
 @media(prefers-reduced-motion:reduce){
-  .tv2-hero-video{display:none}
   .tv1-cta,.tv1-card a{transition:none}
   .tv1-card a:hover{transform:none}
 }
-/* HERO を横切る歩行演出。読み込みは JS から（幅 1024px 未満・動きを減らす設定では要素を出さず通信もしない）。背景動画の前・左側の暗い重ねの後ろを通るので、文字とボタンが読める */
-.tv2-walk{display:none}
+@media(min-width:1024px) and (max-width:1365px){.tv1-cta{min-width:190px}}
+/* 横がせまい PC：文字が左端の人にかからない大きさにする */
+@media(min-width:1024px) and (max-width:1199px){
+ .tv1-hero-copy{padding-left:24px}
+ .tv3-copy{font-size:1.6rem;letter-spacing:.02em}
+ .tv1-lead{font-size:.78rem;letter-spacing:0}
+ .tv1-cta{min-width:156px;padding:8px 14px;font-size:.85rem}
+}
+@media(min-width:651px) and (max-width:1023px){.tv3-br{display:none}}
+/* とてもゆっくり寄る（PC だけ・動きを減らす設定では止める）。頭の高さを中心に寄るので頭は切れない */
 @media(min-width:1024px) and (prefers-reduced-motion:no-preference){
- .tv2-walk{position:absolute;z-index:-3;left:0;bottom:0;display:block;width:clamp(380px,31vw,600px);height:auto;aspect-ratio:720/406;visibility:hidden;pointer-events:none;will-change:transform}
+ .tv3-visual img{transform-origin:40% 12%;animation:tv3-zoom 40s ease-out both}
+}
+@keyframes tv3-zoom{to{transform:scale(1.04)}}
+/* HERO を横切る歩行演出（PC だけ）。読み込みは JS から（幅 1024px 未満・動きを減らす設定では要素を出さず通信もしない）。左の文字の手前で薄くなって消える */
+.tv3-walk-lane{display:none}
+@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
+ .tv3-walk-lane{position:absolute;z-index:-2;inset:0;display:block;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 24%,#000 38%);mask-image:linear-gradient(90deg,transparent 24%,#000 38%)}
+ .tv2-walk{position:absolute;left:0;bottom:0;display:block;width:clamp(260px,20vw,400px);height:auto;aspect-ratio:720/406;visibility:hidden;will-change:transform}
  .tv2-walk.is-walking{visibility:visible}
-}
-/* 幅 1023px 以下の HERO 動画。読み込みは JS から。再生できるまで静止画のままで、再生が始まってから重ねる */
-.tv2-hero-sp{display:none}
-@media(max-width:1023px) and (prefers-reduced-motion:no-preference){
- .tv2-hero-sp{position:absolute;z-index:-3;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:58% center;opacity:0;pointer-events:none;transition:opacity .5s}
- .is-sp-video .tv2-hero-sp{opacity:1}
-}
-@media(max-width:650px) and (prefers-reduced-motion:no-preference){
- .tv2-hero-sp{top:66px;right:auto;bottom:auto;left:50%;width:140%;height:auto;aspect-ratio:16/9;object-fit:fill;transform:translate(-55%,var(--y,0%));-webkit-mask-image:linear-gradient(180deg,#000 88%,transparent 100%);mask-image:linear-gradient(180deg,#000 88%,transparent 100%)}
- .is-sp-video .tv2-approved-visual{opacity:0;transition:opacity .5s .3s}
-}
-.tv2-still,.tv2-still-copy{display:none}
-/* 動画が止まった時の大見出しはロゴと同じ枠に重ねる（高い方に合わせて枠が伸び、本文はいつもその下に流れる＝どの幅でも重ならない） */
-@media(min-width:1024px) and (prefers-reduced-motion:no-preference){
- .tv2-still{position:absolute;z-index:-3;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:center 25%;opacity:0;transition:opacity .6s}
- .tv1-hero-copy{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
- .tv1-hero h1{grid-area:1/1;align-self:end}
- .tv2-still-copy{grid-area:1/1;display:block;width:max-content;margin:0;font:700 clamp(2.2rem,3.1vw,3.5rem)/1.4 "Yu Mincho",serif;letter-spacing:.04em;text-shadow:0 2px 14px #000;opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s}
- .tv2-still-copy em{font-style:normal;color:var(--gold)}
- .is-still .tv2-still,.is-still .tv2-still-copy{opacity:1;visibility:visible}
 }
