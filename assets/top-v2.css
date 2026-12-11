@@ -217,3 +217,32 @@
 /* 強みの線の絵は、説明文と重ならないように、せまい幅では小さくし、もっとせまい幅では出さない */
 @media(min-width:1501px) and (max-width:1619px){.tv2-strength-art{top:6px;height:34px}}
 @media(min-width:1024px) and (max-width:1500px){.tv2-strength-art{display:none}}
+/* MIKOSHIYAでできること（2026-12-12）：WORKS・SERVICE・SECURITY・APP の 4 枚。上は絵と項目名、下は主な物 2 つ */
+.tv4-do{padding:10px 0 32px;background:var(--deep)}
+.tv4-inner{width:calc(100% - 88px);margin:0 auto}
+.tv4-head{display:flex;align-items:center;gap:14px;margin:0 0 10px;color:#fff;font-size:1.15rem;font-weight:800;letter-spacing:.06em}
+.tv4-head:before{content:"";width:44px;height:3px;background:var(--gold);flex:none}
+.tv4-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.tv4-card{overflow:hidden;border:1px solid #BBD5EC;border-radius:4px;background:linear-gradient(180deg,#fff,#EAF4FD);color:#0A1F3D}
+.tv4-app{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.tv4-top{position:relative;display:grid;grid-template-columns:min(48%,100% - 118px) minmax(0,1fr);align-items:center;height:96px;border-bottom:1px solid #D7E6F3;color:inherit;text-decoration:none}
+.tv4-top img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.tv4-name{display:flex;flex-direction:column;padding:0 10px 16px 12px}
+.tv4-name b{font-size:1.2rem;font-weight:800;letter-spacing:.05em;line-height:1.15}
+.tv4-name small{margin-top:2px;color:#4A6178;font-size:.72rem}
+.tv4-all{position:absolute;right:10px;bottom:7px;color:#854E00;font-size:.72rem;font-weight:700;white-space:nowrap}
+.tv4-list{margin:0;padding:3px 14px 5px;list-style:none}
+.tv4-list li+li{border-top:1px dashed #C9DCEC}
+.tv4-list a,.tv4-soon{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;color:#0A1F3D;font-size:.84rem;font-weight:700;line-height:1.45;text-decoration:none}
+.tv4-list a:after{content:"→";flex:none;color:#854E00}
+.tv4-soon{color:#56697D;font-weight:500}
+.tv4-top:hover .tv4-all,.tv4-list a:hover{text-decoration:underline}
+.tv4-top:focus-visible,.tv4-list a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.tv4-works .tv4-top img{object-position:80% 30%}
+.tv4-service .tv4-top img{object-position:60% 25%}
+.tv4-security .tv4-top img{object-position:55% 40%}
+.tv4-app .tv4-top img{object-position:50% 55%}
+@media(min-width:1024px){.tv4-do{padding:8px 0 12px}.tv4-head{margin-bottom:8px;font-size:1.05rem}}
+@media(max-width:1199px){.tv4-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1023px){.tv4-inner{width:calc(100% - 44px)}.tv4-top{height:110px}}
+@media(max-width:650px){.tv4-do{padding:28px 0 40px}.tv4-inner{width:calc(100% - 36px)}.tv4-cards{grid-template-columns:minmax(0,1fr);gap:12px}.tv4-top{height:104px}}
