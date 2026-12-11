@@ -43,7 +43,7 @@ html:not(.ppv1-js) .ppv1-end{position:static;opacity:1;visibility:visible;margin
 html:not(.ppv1-js) .ppv1-copy{height:auto;flex-direction:column;padding:16px 0 24px}
 html:not(.ppv1-js) .ppv1-media{height:70dvh;flex:none}
 @media(min-width:1024px){
- .ppv1-js .ppv1-layer{left:276px}
+ .ppv1-js .ppv1-layer{left:250px}
 }
 @media(max-width:1023px){
  .ppv1-layer{padding:88px 22px 0}

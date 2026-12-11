@@ -29,7 +29,7 @@ html.pv1-snap{scroll-snap-type:y mandatory;scroll-padding-top:0}
 .pv1-scene-4 img{object-position:37% center}
 .pv1-scene-5 img{object-position:37% center}
 @media(min-width:1024px){
- .pv1-js .pv1-layer{left:276px}
+ .pv1-js .pv1-layer{left:250px}
 }
 /* スマホ・タブレットは上に画像、下に文章（文字を顔へ被せない） */
 @media(max-width:1023px){
