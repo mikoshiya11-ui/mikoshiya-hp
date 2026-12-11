@@ -112,3 +112,14 @@ html:not(.ppv1-js) .works-process-v1 .ppv1-media{height:60dvh}
  .ppv1-scene-1 .w2-canvas{transition:none}
  .ppv1-js .w2-h,.ppv1-js .w2-b,.ppv1-js .is-active .w2-h,.ppv1-js .is-active .w2-b,.ppv1-js .w2-fx,.ppv1-js .is-active .w2-fx,.ppv1-js .ppv1-scene-2 .w2-line:after,.ppv1-js .is-active.ppv1-scene-2 .w2-line:after,.ppv1-js .ppv1-scene-3 .w2-line:after,.ppv1-js .is-active.ppv1-scene-3 .w2-line:after,.w2-back{transition:none}
 }
+/* 明るい場面の流れの線 */
+.w2-node{border-color:#BBD5EC;background:#fff;color:#33475F}
+.w2-node.is-on{border-color:var(--gold);background:var(--gold);color:var(--navy)}
+.w2-line{color:#0A1F3D}
+.w2-line:before{background:#BBD5EC}
+.w2-note{color:#854E00}
+.w2-h em,.w2-final h2 em{color:#784600}
+.w2-b,.w2-final p{color:#33475F}
+.w2-b strong{color:#0A1F3D}
+.w2-back{border-color:#0A1F3D;background:#0A1F3D;color:#fff}
+.w2-back:hover,.w2-back:focus-visible{border-color:var(--gold);background:var(--gold);color:#0A1F3D}

@@ -89,3 +89,11 @@ html:not(.ppv1-js) .ppv1-media{height:70dvh;flex:none}
 @media(prefers-reduced-motion:reduce){
  .ppv1-js .w1-final h2,.ppv1-js .w1-final p,.ppv1-js .w1-back,.ppv1-js .is-active.w1-final h2,.ppv1-js .is-active.w1-final p,.ppv1-js .is-active .w1-back{transition:none}
 }
+/* 明るい場面：地を白〜水色に、字を紺に（並びと動きは変えない） */
+.ppv1-layer{background:radial-gradient(ellipse 70% 60% at 50% 35%,#FFFFFF 0%,#E6F1FB 75%);color:#0A1F3D}
+.ppv1-frame{box-shadow:0 0 0 1px #BBD5EC,0 12px 32px rgba(10,31,61,.18)}
+.ppv1-copy,.w1-final .ppv1-layer{color:#0A1F3D}
+.ppv1-copy em,.ppv1-end h2 em,.w1-final h2 em{color:#784600}
+.ppv1-end p,.w1-final p{color:#33475F}
+.w1-back{border-color:#0A1F3D;background:#0A1F3D;color:#fff}
+.w1-back:hover,.w1-back:focus-visible{border-color:var(--gold);background:var(--gold);color:#0A1F3D}

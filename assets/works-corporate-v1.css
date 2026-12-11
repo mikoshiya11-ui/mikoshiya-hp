@@ -52,3 +52,14 @@ html:not(.ppv1-js) .works-corporate-v1 .ppv1-media{height:60dvh}
 @media(prefers-reduced-motion:reduce){
  .ppv1-js .w2-h,.ppv1-js .w2-b,.ppv1-js .is-active .w2-h,.ppv1-js .is-active .w2-b,.w2-back,.w3-rail li,.w3-rail li+li:before{transition:none}
 }
+/* 明るい場面の道のり */
+.w3-rail li{border-color:#BBD5EC;background:#fff;color:#4A6178}
+.w3-rail li+li:before{background:#BBD5EC}
+.w3-rail li.is-past{border-color:#D9A800;color:#854E00}
+.w3-rail li.is-past:before,.w3-rail li.is-on:before{background:var(--gold)}
+.w3-rail li.is-on{border-color:var(--gold);background:var(--gold);color:var(--navy)}
+.w2-h em,.w3-final h2 em{color:#784600}
+.w2-b,.w3-final p{color:#33475F}
+.w2-b strong{color:#0A1F3D}
+.w2-back{border-color:#0A1F3D;background:#0A1F3D;color:#fff}
+.w2-back:hover,.w2-back:focus-visible{border-color:var(--gold);background:var(--gold);color:#0A1F3D}

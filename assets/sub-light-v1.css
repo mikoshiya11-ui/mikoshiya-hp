@@ -1,0 +1,15 @@
+/* company・process：紺の HERO と紺の帯を、左メニューと同じ白〜水色に紺の字にする */
+.preview-page{background:radial-gradient(circle at 80% 7%,rgba(111,168,220,.18),transparent 36%),linear-gradient(180deg,#F7FBFF,#E6F1FB);color:#0A1F3D;border-bottom:1px solid #BBD5EC}
+.sub-hero:before{border-color:rgba(11,106,168,.22)}
+.subpage-navigation{color:#4A6178}
+.subpage-navigation span:last-child{color:#0A1F3D}
+.subpage-navigation a:hover{color:#0B6AA8}
+.sub-hero .step{color:#0B6AA8}
+.sub-hero h1 em,.content-block.dark .gold-text{color:#784600}
+.sub-hero p,.content-block.dark .block-lead,.content-block.dark .section-head p,.content-block.dark .number-row p{color:#33475F}
+.preview-page .button.ghost{border-color:#0A1F3D;background:rgba(255,255,255,.7);color:#0A1F3D}
+.content-block.dark{background:linear-gradient(180deg,#fff,#EAF4FD);color:#0A1F3D;border-bottom:1px solid #BBD5EC}
+.content-block.dark .eyebrow{color:#854E00}
+.content-block.dark .number-row{border-color:#C9DDEF}
+.content-block.dark .number-row b{color:#854E00}
+.content-block.dark .illustration-panel{border-color:#BBD5EC;background:#fff}
