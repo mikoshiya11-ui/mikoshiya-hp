@@ -20,10 +20,22 @@
 .tv1-works-all:hover,.tv1-works-all:focus-visible{text-decoration:underline}
 .tv1-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:0;padding:0;list-style:none}
 /* カード：絵の下に文字。絵の切れる位置は 1 枚ずつ合わせる（頭と、02 の部品 4 つが切れない位置） */
-.tv1-card a{display:flex;flex-direction:column;height:100%;padding-bottom:14px;border:1px solid rgba(151,190,225,.28);border-radius:4px;overflow:hidden;color:#fff;text-decoration:none;background:#0B2038;transition:border-color .2s,transform .2s}
+.tv1-card{container-type:inline-size}
+.tv1-card a{position:relative;display:flex;flex-direction:column;height:100%;padding-bottom:14px;border:1px solid rgba(151,190,225,.28);border-radius:4px;overflow:hidden;color:#fff;text-decoration:none;background:#0B2038;transition:border-color .2s,transform .2s}
 .tv1-card-image{display:block;width:100%;height:auto;aspect-ratio:2.15/1;object-fit:cover;object-position:center 30%}
 .tone-process .tv1-card-image{object-position:center 14%}
 .tone-mikoshiya .tv1-card-image{object-position:center 55%}
+/* 絵の左の空きに説明文。文字の下だけ薄い白を重ねて読みやすくする */
+.tv1-card a:before{content:"";position:absolute;left:0;top:0;width:100%;aspect-ratio:2.15/1;background:linear-gradient(90deg,rgba(255,255,255,.88) 0%,rgba(255,255,255,.78) 40%,rgba(255,255,255,0) 60%);-webkit-mask-image:linear-gradient(180deg,#000 42%,transparent 78%);mask-image:linear-gradient(180deg,#000 42%,transparent 78%)}
+.tv1-card-desc{position:absolute;left:3.4cqw;top:2.8cqw;color:#0A1F3D;font-size:clamp(.76rem,3.4cqw,1.45rem);font-weight:700;line-height:1.5;letter-spacing:.01em}
+.tv1-card-desc>span{display:block;white-space:nowrap}
+/* 幅 360px までのカードは絵が小さく、文字が顔やパソコンにかかるので、説明文を絵の下に置く */
+@container (max-width:360px){
+ .tv1-card a:before{display:none}
+ .tv1-card-desc{position:static;margin:8px 16px 0;color:#D5E1EF;font-size:.8rem;font-weight:500}
+ .tv1-card-desc>span{white-space:normal}
+ .tv1-card-desc>span>span{display:inline-block}
+}
 .tv1-card a:hover,.tv1-card a:focus-visible{border-color:var(--gold);transform:translateY(-3px)}
 .tone-production{--card-accent:#54E6FF}
 .tone-process{--card-accent:#FF9A3D}
