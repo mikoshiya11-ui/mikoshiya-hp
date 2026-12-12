@@ -155,3 +155,23 @@
 #service-02 .sv2-card-img{object-position:100% 0}
 #service-03 .sv2-card-img{object-position:0 30%}
 @media(max-width:650px){#service-02 .sv2-card-img{object-position:100% 20%}#service-03 .sv2-card-img{object-position:30% 30%}}
+
+/* 進め方：1 つずつしっかりした札に（丸い青の章・金の番号・札の影・間の矢印） */
+.sv2-steps{gap:18px}
+.sv2-steps li+li{margin-left:0}
+.sv2-steps li:nth-child(1){z-index:6}.sv2-steps li:nth-child(2){z-index:5}.sv2-steps li:nth-child(3){z-index:4}.sv2-steps li:nth-child(4){z-index:3}.sv2-steps li:nth-child(5){z-index:2}.sv2-steps li:nth-child(6){z-index:1}
+.sv2-steps li,.sv2-steps li:first-child,.sv2-steps li:last-child{margin-left:0;padding:26px 14px 22px;border:1px solid #BBD5EC;border-top:4px solid var(--gold);border-radius:12px;background:linear-gradient(180deg,#fff 0%,#EEF6FD 100%);clip-path:none;box-shadow:0 14px 28px rgba(0,0,0,.28);overflow:visible}
+.sv2-steps li:before{content:attr(data-no);inset:auto;top:8px;left:12px;z-index:0;background:none;clip-path:none;color:#0B6AA8;opacity:.09;font-size:3.6rem;font-weight:800;line-height:1;letter-spacing:-.02em}
+.sv2-steps li>*{position:relative;z-index:1}
+.sv2-step-ic{display:grid;place-items:center;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#2FB4E6 0%,#0B6AA8 55%,#08427A 100%);box-shadow:0 8px 18px rgba(11,106,168,.35),inset 0 2px 0 rgba(255,255,255,.35),0 0 0 6px #E1EEF9}
+.sv2-steps .sv2-step-ic svg{width:50px;height:50px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.sv2-steps .sv2-step-ic svg .f{fill:rgba(255,255,255,.18);stroke:none}
+.sv2-steps .sv2-step-ic svg .g{fill:#FFC83D;stroke:none}
+.sv2-step-no{margin-top:16px;padding:3px 12px;border-radius:999px;background:#FFF3D1;color:#854E00;font-size:.74rem}
+.sv2-steps h3{margin-top:10px;font-size:1.22rem}
+.sv2-steps p{margin-top:8px;font-size:.84rem}
+.sv2-steps li:after{display:block;top:50%;right:-22px;width:26px;height:26px;border:0;border-radius:50%;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M10 7l5 5-5 5' fill='none' stroke='%230A1F3D' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat;transform:translateY(-50%);z-index:2;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.sv2-steps li:last-child:after{display:none}
+@media(min-width:1024px) and (max-width:1279px){.sv2-steps{gap:14px}.sv2-steps li,.sv2-steps li:first-child,.sv2-steps li:last-child{padding:22px 8px 18px}.sv2-step-ic{width:70px;height:70px}.sv2-steps .sv2-step-ic svg{width:42px;height:42px}.sv2-steps h3{font-size:1.04rem}.sv2-steps p{font-size:.76rem}.sv2-steps li:after{right:-18px;width:22px;height:22px}}
+@media(max-width:1023px){.sv2-steps{gap:14px}.sv2-steps li:after{display:none}.sv2-steps li:before{display:block}}
+@media(max-width:650px){.sv2-step-ic{width:72px;height:72px}.sv2-steps .sv2-step-ic svg{width:44px;height:44px}}
