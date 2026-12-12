@@ -33,7 +33,7 @@
 .sec-card>svg .sec-lock{fill:var(--cyan)}
 .sec-card>svg text{fill:var(--cyan);stroke:none;font-size:19px;font-weight:800;font-family:inherit}
 .sec-card-wide{grid-column:1/-1;grid-template-columns:minmax(150px,auto) minmax(0,1fr);gap:12px 36px}
-.sec-card-wide:before{background:url(work-production-os-v2-560w.webp) right 40%/44% auto no-repeat;opacity:.7;filter:none;-webkit-mask-image:linear-gradient(90deg,transparent 56%,#000 80%);mask-image:linear-gradient(90deg,transparent 56%,#000 80%)}
+.sec-card-wide:before{background:url(work-production-os-v3-560w.webp) right 40%/44% auto no-repeat;opacity:.7;filter:none;-webkit-mask-image:linear-gradient(90deg,transparent 56%,#000 80%);mask-image:linear-gradient(90deg,transparent 56%,#000 80%)}
 .sec-card-wide .sec-card-title{grid-column:auto}
 .sec-card-wide .sec-checks{grid-template-columns:repeat(2,max-content);justify-content:start;gap:5px 28px}
 .sec-steps{--tip:16px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:20px 0 0;padding:0;list-style:none}

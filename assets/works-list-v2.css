@@ -103,9 +103,9 @@
 }
 @media(prefers-reduced-motion:reduce){.wl-btn{transition:none}}
 /* 絵の切れる位置（TOP のカードと同じ） */
-#work-01 .wl-media img{object-position:center 30%}
+#work-01 .wl-media img{object-position:75% 30%}
 #work-02 .wl-media img{object-position:center 14%}
-#work-03 .wl-media img{object-position:center 55%}
+#work-03 .wl-media img{object-position:60% 15%}
 /* 明るい HERO：TOP と同じ明るい工場の絵に紺の字（地は白〜水色） */
 .wl-hero{background:linear-gradient(180deg,#F7FBFF,#E6F1FB);color:#0A1F3D;border-bottom-color:#BBD5EC}
 .wl-hero .eyebrow{color:#0B6AA8}
