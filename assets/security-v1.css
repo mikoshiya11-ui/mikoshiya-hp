@@ -190,3 +190,8 @@
 @media(min-width:1024px) and (max-width:1279px){.sec-card>.sec-card-ic{width:88px;height:88px}.sec-steps{gap:14px}.sec-steps li,.sec-steps li:first-child,.sec-steps li:last-child{padding:22px 8px 18px}.sec-step-ic{width:70px;height:70px}.sec-steps h3{font-size:1.04rem}.sec-steps p{font-size:.76rem}.sec-steps li:after{right:-18px;width:20px;height:20px}}
 @media(max-width:1023px){.sec-card>.sec-card-ic{width:76px;height:76px}.sec-card-wide{grid-template-columns:minmax(0,1fr) auto}.sec-card-wide .sec-card-title{grid-column:1/-1}.sec-steps{gap:14px}.sec-steps li:after{display:none}}
 @media(max-width:650px){.sec-card>.sec-card-ic{width:64px;height:64px;align-self:start}.sec-step-ic{width:72px;height:72px}}
+
+/* 下の帯：明るい工場の絵に（上と下だけ紺へなじませる） */
+.sec-band img{object-position:50% 58%}
+.sec-band:after{background:linear-gradient(180deg,var(--deep) 0%,rgba(5,14,28,0) 30%,rgba(5,14,28,0) 80%,var(--deep) 100%)}
+@media(max-width:1023px){.sec-band img{object-position:50% 62%}}
