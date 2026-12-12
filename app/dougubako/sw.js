@@ -1,6 +1,6 @@
 // 現場の道具箱：このフォルダの中だけを預かる。通信できる時は新しい物を使い、できない時は預かった物で動く。
-const C = 'dougubako-v2';
-const F = ['./', './index.html', './logo.webp', './jsQR.min.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './apple-touch-icon-v2.png'];
+const C = 'dougubako-v3';
+const F = ['./', './index.html', './logo.webp', './jsQR.min.js', './manifest.webmanifest', './icon-192-v2.png', './icon-512-v2.png', './apple-touch-icon-v2.png', './icon-maskable-192.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(F))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('dougubako-') && k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
