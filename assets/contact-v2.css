@@ -64,7 +64,7 @@
 .ct-mailnote p{margin:6px 0 0;color:#33475F;font-size:.88rem;line-height:1.7;word-break:keep-all;overflow-wrap:anywhere}
 .ct-mailnote .ct-mailnote-head{margin:0;color:var(--navy);font-size:1.08rem;font-weight:900;line-height:1.45;word-break:keep-all;overflow-wrap:anywhere}
 .ct-mailnote em{color:#784600;font-style:normal}
-/* 最下部：ABOUT と同じ朝の工場の帯。幅 651px 以上は絵の上に文字、未満は文字の下に絵 */
+/* 最下部：はじめての訪問の帯。人の頭が文字にかからないよう、PC は帯を少し高くして絵の上をそろえる。幅 651px 以上は絵の上に文字、未満は文字の下に絵 */
 .ct-final{position:relative;isolation:isolate;overflow:hidden;margin-top:48px;background:#0A1F3D;color:#fff;text-align:center}
 .ct-final-text{padding:32px 18px 12px}
 .ct-final h2{margin:0;color:#fff;font-size:clamp(1.65rem,4.2vw,3.5rem);font-style:italic;font-weight:800;line-height:1.2;letter-spacing:.03em}
@@ -77,12 +77,12 @@
  .ct-row label{padding-top:12px}
  .ct-radios{grid-template-columns:190px minmax(0,1fr);align-items:center;gap:14px}
  .ct-radios legend{float:left}
- .ct-final{aspect-ratio:2097/750}
+ .ct-final{aspect-ratio:12/5}
  .ct-final:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(180deg,rgba(5,14,28,.45) 0%,rgba(5,14,28,.28) 45%,rgba(5,14,28,0) 68%)}
  .ct-final-text{padding-top:clamp(20px,3vw,44px)}
  .ct-final h2{text-shadow:0 2px 10px rgba(5,14,28,.55),0 0 2px rgba(5,14,28,.5)}
  .ct-final-copy{text-shadow:0 1px 8px rgba(5,14,28,.75),0 0 2px rgba(5,14,28,.6)}
- .ct-final-img{position:absolute;z-index:-2;inset:0;height:100%;aspect-ratio:auto;object-position:50% 30%;-webkit-mask-image:none;mask-image:none}
+ .ct-final-img{position:absolute;z-index:-2;inset:0;height:100%;aspect-ratio:auto;object-position:50% 0;-webkit-mask-image:none;mask-image:none}
 }
 @media(min-width:1024px){
  .ct-hero{height:440px;container-type:inline-size}
