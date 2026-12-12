@@ -1,0 +1,55 @@
+/* APP v1（apps.html だけが読む）。左ナビは top-v1.css を共用。HERO と見出しは SECURITY と同じ形 */
+.app-inner{width:calc(100% - 48px);max-width:1320px;margin-inline:auto}
+.app-hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#F7FBFF,#E6F1FB);color:#0A1F3D;border-bottom:1px solid #BBD5EC}
+.app-hero .eyebrow{color:#0B6AA8}
+.app-hero em{color:#784600}
+.app-hero-img{position:absolute;z-index:-2;top:0;right:0;display:block;height:100%;max-width:none;object-fit:cover}
+.app-hero:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#F2F8FE 34%,rgba(242,248,254,.85) 44%,rgba(242,248,254,0) 60%),linear-gradient(0deg,#E6F1FB 0%,rgba(230,241,251,0) 14%)}
+.app-hero h1{display:flex;align-items:center;gap:20px;margin:16px 0 0;font-size:clamp(3rem,5.6vw,5rem);line-height:1;letter-spacing:.04em}
+.app-hero h1:before{content:"";width:56px;height:4px;background:var(--gold);flex:none}
+.app-sub{margin:10px 0 0 76px;font-size:1rem;font-weight:600;letter-spacing:.1em}
+.app-lead{margin:14px 0 0;color:#33475F;line-height:1.8;word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:1024px){.app-hero{height:440px;container-type:inline-size}.app-hero-img{width:66%;object-position:100% 18%}.app-hero-inner{box-sizing:border-box;height:100%;padding:40px 0 0}.app-hero-inner>p{max-width:calc(42cqw - max(24px,(100cqw - 1320px)/2))}.app-hero h1{font-size:clamp(2.8rem,4.4vw,4.2rem)}.app-lead{margin-top:12px;font-size:clamp(.9rem,1.1vw,1rem)}}
+/* 1024〜1279：絵を広めに・ぼかしを左へ寄せて、3 人とも見せる */
+@media(min-width:1024px) and (max-width:1279px){.app-hero-img{width:74%}.app-hero:before{background:linear-gradient(90deg,#F2F8FE 22%,rgba(242,248,254,.85) 30%,rgba(242,248,254,0) 40%),linear-gradient(0deg,#E6F1FB 0%,rgba(230,241,251,0) 14%)}.app-hero-inner>p{max-width:calc(30cqw - 24px)}}
+.app-section{margin-top:40px}
+.app-head{display:flex;align-items:center;gap:16px}
+.app-head:before{content:"";flex:none;width:44px;height:4px;background:var(--gold)}
+.app-head h2{margin:0;font-size:clamp(1.3rem,2vw,1.75rem);font-weight:800;line-height:1.3;letter-spacing:.03em}
+.app-head:after{content:"";order:1;flex:1;height:1px;background:rgba(151,190,225,.4)}
+.app-head span{order:2;color:var(--slate);font-size:.76rem;letter-spacing:.14em;white-space:nowrap}
+@media(max-width:1023px){
+ .app-inner{width:calc(100% - 44px)}
+ .app-hero-inner{padding:calc(84px + 56.25vw) 0 40px}
+ .app-hero-img{top:72px;width:100%;height:auto;aspect-ratio:16/9;object-position:55% 30%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 14%);mask-image:linear-gradient(0deg,transparent 0,#000 14%)}
+ .app-hero:before{display:none}
+}
+@media(max-width:650px){
+ .app-inner{width:calc(100% - 36px)}
+ .app-hero-inner{padding:calc(78px + 56.25vw) 0 32px}
+ .app-hero-img{top:66px}
+ .app-hero h1{gap:14px}
+ .app-hero h1:before{width:32px}
+ .app-sub{margin-left:46px}
+ .app-head{flex-wrap:wrap;gap:8px 12px}
+ .app-head:before{width:32px}
+ .app-head:after{display:none}
+ .app-head span{order:0;width:100%}
+}
+@media(max-width:359px){
+ .app-hero h1{gap:10px;font-size:2.5rem}
+ .app-sub{margin-left:42px;font-size:.9rem}
+}
+/* アプリの札 */
+.app-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:20px 0 0;padding:0;list-style:none}
+.app-card a{display:flex;gap:22px;align-items:flex-start;height:100%;box-sizing:border-box;padding:24px;border:1px solid #BBD5EC;border-top:4px solid var(--gold);border-radius:12px;background:linear-gradient(180deg,#fff 0%,#EEF6FD 100%);color:#0A1F3D;text-decoration:none;box-shadow:0 14px 28px rgba(0,0,0,.28);transition:transform .2s,box-shadow .2s}
+.app-card a:hover,.app-card a:focus-visible{transform:translateY(-3px);box-shadow:0 18px 32px rgba(0,0,0,.34)}
+.app-card-ic{flex:none;width:120px;height:120px;border-radius:26px;box-shadow:0 6px 14px rgba(11,40,80,.25)}
+.app-card-body{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.app-card-kind{padding:3px 12px;border-radius:999px;background:#FFF3D1;color:#854E00;font-size:.74rem;font-weight:700;letter-spacing:.06em}
+.app-card h3{margin:10px 0 0;font-size:1.4rem;font-weight:800;line-height:1.35}
+.app-card p{margin:8px 0 0;color:#33475F;font-size:.9rem;line-height:1.75;overflow-wrap:anywhere}
+.app-card-go{margin-top:14px;padding:8px 18px;border-radius:999px;background:var(--gold);color:#0A1F3D;font-size:.9rem;font-weight:800}
+@media(max-width:1023px){.app-cards{grid-template-columns:minmax(0,1fr);gap:14px}}
+@media(max-width:650px){.app-card a{gap:16px;padding:18px 16px}.app-card-ic{width:84px;height:84px;border-radius:20px}.app-card h3{font-size:1.2rem}.app-card p{font-size:.86rem}}
+.app-section{margin-bottom:64px}
