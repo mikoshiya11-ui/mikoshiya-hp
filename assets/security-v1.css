@@ -131,8 +131,8 @@
  .sec-steps{grid-template-columns:minmax(0,1fr)}
 }
 /* 絵（4段の絵・なぜの札・07） */
-.sec-layers-fig{margin:18px 0 0;overflow:hidden;border:1px solid #BBD5EC;border-radius:8px;background:#fff}
-.sec-layers-fig img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;object-position:50% 100%}
+.sec-layers-fig{margin:18px 0 0;overflow:hidden;border:1px solid #BBD5EC;border-radius:8px;background:linear-gradient(180deg,#F6FAFD,#EFF7FE)}
+.sec-layers-fig img{display:block;width:100%;max-width:1200px;height:auto;margin-inline:auto}
 .sec-final{grid-template-columns:minmax(0,1fr);gap:18px}
 .sec-final-text{padding:18px 0 0;border-left:0;border-top:1px solid #BBD5EC}
 .sec-final-text .sec-final-note{margin-top:14px;text-align:center}
@@ -163,7 +163,6 @@
  .sec-card-wide .sec-card-fig{grid-column:1/-1;grid-row:3;max-width:520px}
 }
 @media(max-width:650px){
- .sec-layers-fig img{aspect-ratio:16/9}
  .sec-why li{flex-basis:100%}
  .sec-final-text{padding-top:16px}
  .sec-final-text .sec-final-note{text-align:left}
