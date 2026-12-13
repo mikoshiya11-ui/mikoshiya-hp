@@ -1,0 +1,44 @@
+/* かんたん相談箱（HP-QUESTION v1）：右下の窓と CONTACT の箱の中身。白い板・金の線 */
+.hpq-pop{position:fixed;z-index:85;right:20px;bottom:84px;display:flex;flex-direction:column;width:min(380px,calc(100vw - 40px));max-height:calc(100vh - 170px);overflow:hidden;border:1px solid #D8E3F1;border-top:4px solid #FFD12A;border-radius:12px;background:#fff;box-shadow:0 18px 44px rgba(8,26,51,.28)}
+.hpq-pop[hidden]{display:none}
+.hpq-pop-head{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 18px;border-bottom:1px solid #D8E3F1;background:linear-gradient(180deg,#fff,#EAF4FD)}
+.hpq-pop-head h2{flex:1;margin:0;color:#081A33;font-size:1.1rem;font-weight:800;line-height:1.35}
+.hpq-x{flex:none;width:40px;height:40px;border:0;border-radius:8px;background:transparent;color:#081A33;font:inherit;font-size:1.5rem;line-height:1;cursor:pointer}
+.hpq-x:hover{background:#E3EEF9}
+.hpq-x:focus-visible,.hpq textarea:focus-visible,.hpq-send:focus-visible,.hpq-more:focus-visible,.hpq-msg a:focus-visible{outline:3px solid #1D4ED8;outline-offset:2px}
+.hpq-pop .hpq{overflow-y:auto;overscroll-behavior:contain;padding:16px 18px 18px}
+.hpq{color:#0A1A30}
+.hpq-lead{margin:0;color:#081A33;font-weight:700;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
+.hpq-notes{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#F3F8FD;color:#33475F;font-size:.84rem;line-height:1.6;list-style:none}
+.hpq-notes li{position:relative;padding-left:16px;word-break:keep-all;overflow-wrap:anywhere}
+.hpq-notes li+li{margin-top:4px}
+.hpq-notes li:before{content:"";position:absolute;left:2px;top:.62em;width:7px;height:7px;border-radius:50%;background:#FFD12A}
+.hpq-form{margin-top:14px}
+.hpq-label{display:flex;align-items:baseline;justify-content:space-between;gap:8px;color:#081A33;font-weight:700}
+.hpq-count{color:#627188;font-size:.8rem;font-weight:600}
+.hpq textarea{display:block;width:100%;min-height:112px;margin-top:6px;padding:10px 12px;border:1px solid #9FB0C6;border-radius:6px;background:#fff;color:#0A1A30;font:inherit;font-size:1rem;line-height:1.6;resize:vertical}
+.hpq-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
+.hpq-ts{min-height:65px;margin-top:12px}
+.hpq-send{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:12px;padding:8px 20px;border:0;border-radius:999px;background:#FFD12A;color:#081A33;font:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(133,100,0,.25)}
+.hpq-send:hover{background:#FFDB55}
+.hpq-send:disabled{opacity:.6;cursor:wait}
+.hpq-msg{margin:10px 0 0;color:#081A33;font-weight:700;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.hpq-msg:empty{display:none}
+.hpq-msg[data-ok]{color:#0F5132}
+.hpq-msg[data-ng]{color:#9F1D1D}
+.hpq-msg a{color:#0B5CAD;white-space:nowrap}
+.hpq-list{margin-top:18px;padding-top:14px;border-top:1px solid #D8E3F1}
+.hpq-list[hidden]{display:none}
+.hpq-list h3{margin:0;color:#081A33;font-size:.98rem;font-weight:800}
+.hpq-list ol{display:grid;gap:10px;margin:8px 0 0;padding:0;list-style:none}
+.hpq-item{padding:10px 12px;border:1px solid #D8E3F1;border-left:4px solid #FFD12A;border-radius:8px;background:#FAFCFF}
+.hpq-q,.hpq-a-text{margin:0;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.hpq-meta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0;color:#627188;font-size:.78rem}
+.hpq-chip{padding:1px 9px;border-radius:999px;background:#EEF2F7;color:#33475F;font-weight:700}
+.hpq-chip[data-a]{background:#FFF3D1;color:#854E00}
+.hpq-a{margin-top:8px;padding:10px 12px;border-radius:8px;background:#EAF4FD}
+.hpq-a-head{margin:0 0 4px;color:#081A33;font-size:.8rem;font-weight:800}
+.hpq-more{display:block;margin-top:14px;color:#0B5CAD;font-weight:700;text-decoration:none}
+.hpq-more:hover{text-decoration:underline}
+@media(max-width:650px){.hpq-pop{right:10px;left:10px;bottom:74px;width:auto;max-height:calc(100vh - 150px);max-height:calc(100dvh - 150px)}.hpq-pop .hpq{padding:14px 14px 16px}}
+@media(prefers-reduced-motion:reduce){.hpq-send{transition:none}}
