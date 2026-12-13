@@ -105,6 +105,11 @@ dialog .go{margin-top:18px;max-width:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 @media(max-height:620px){h1{font-size:26px}.mode button,.pour{min-height:48px}.app{gap:8px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+#title .home{margin:12px auto 0;max-width:340px;padding:10px 12px;border:1px solid #ffffff3d;border-radius:12px;background:#0b122080;text-align:left;display:grid;gap:8px}
+#title .home b{font-size:14px;line-height:1.45;color:#fff}
+#title .home p{margin:0;font-size:12px;line-height:1.55;font-weight:500;color:#cdd5e4}
+#title .home button{min-height:44px;border-radius:10px;background:#f2b705;color:#13233f;font-weight:700;font-size:15px}
+#title{overflow-y:auto}
 </style>
 </head>
 <body>
@@ -136,7 +141,7 @@ dialog .go{margin-top:18px;max-width:none}
     <div class="brand"><a href="/" aria-label="株式会社ミコシヤのホームページへ"><img src="logo.webp" alt="株式会社ミコシヤ 現場を支える仕組みをつくる"></a></div>
   </section>
   <section class="title" id="title" aria-label="題名"><img src="g_title.webp" alt="アルミの鋳物を見せるテンチョー"><div>ミコシヤ鋳造製作所</div>
-    <section><h2>巣をよけろ！</h2><p>湯を流して、削って、不良ゼロをめざせ</p><button class="go" id="begin">はじめる</button><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><a href="/">株式会社ミコシヤのホームページへ</a></section></section>
+    <section><h2>巣をよけろ！</h2><p>湯を流して、削って、不良ゼロをめざせ</p><button class="go" id="begin">はじめる</button><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><a href="/">株式会社ミコシヤのホームページへ</a><div class="home"><b>ホーム画面に置くと、アプリのように使えます</b><button id="inst" hidden>ホーム画面に置く</button><p>iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div></section></section>
   <div class="sr" id="live" aria-live="polite"></div>
 </main>
 <dialog id="dlg">
@@ -375,6 +380,11 @@ let lw=0,lh=0;const ro=new ResizeObserver(([e])=>{const{width:w,height:h}=e.cont
 BG.onload=LAD.onload=()=>run();$('begin').onclick=()=>{wake();$('title').hidden=true;start();$('pour').focus({preventScroll:true})};
 sndUi();start();ro.observe($('bed'));document.fonts?.ready.then(run);document.fonts?.load('900 20px "Zen Kaku Gothic New"','1234').then(run).catch(()=>{});
 }
+</script>
+<script>
+let bip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;document.getElementById('inst').hidden=false});
+document.getElementById('inst').addEventListener('click',async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;document.getElementById('inst').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

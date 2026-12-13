@@ -77,6 +77,12 @@ canvas{display:block;touch-action:none;cursor:pointer;border-radius:10px}
 .card .new{color:var(--red);font-weight:900}
 .card .go{width:calc(100% - 40px);min-width:0;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.card{animation:none}.lcd.temp.cold b{animation:none}}
+#title .home{margin:12px auto 0;max-width:340px;padding:10px 12px;border:1px solid #ffffff3d;border-radius:12px;background:#0b122080;text-align:left;display:grid;gap:8px}
+#title .home b{font-size:14px;line-height:1.45;color:#fff}
+#title .home p{margin:0;font-size:12px;line-height:1.55;font-weight:500;color:#cdd5e4}
+#title .home button{min-height:44px;border-radius:10px;background:#f2b705;color:#13233f;font-weight:700;font-size:15px}
+#title{overflow-y:auto}
+@media (max-height:720px){#title>section{padding-top:36px}#title>.top{padding-bottom:24px}}
 </style>
 </head>
 <body>
@@ -108,7 +114,7 @@ canvas{display:block;touch-action:none;cursor:pointer;border-radius:10px}
       <li>湯が冷める前に「鋳込み！」。口が開いたままだと湯漏れ。</li>
     </ol>
     <button class="go" id="start">はじめる</button>
-    <div class="sub" id="tbest"></div><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><a href="/apps.html">ミコシヤのアプリとミニゲーム一覧へ</a>
+    <div class="sub" id="tbest"></div><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><a href="/apps.html">ミコシヤのアプリとミニゲーム一覧へ</a><div class="home"><b>ホーム画面に置くと、アプリのように使えます</b><button id="inst" hidden>ホーム画面に置く</button><p>iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div>
     </section>
   </div>
 </div>
@@ -310,6 +316,11 @@ $('start').onclick=()=>{$('title').hidden=true;shot=1;streak=0;newShot()};
 requestAnimationFrame(draw);
 
 }
+</script>
+<script>
+let bip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;document.getElementById('inst').hidden=false});
+document.getElementById('inst').addEventListener('click',async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;document.getElementById('inst').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
