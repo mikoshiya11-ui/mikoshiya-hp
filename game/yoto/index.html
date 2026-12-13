@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>溶湯を流し込め！｜ミコシヤのミニゲーム｜株式会社ミコシヤ</title>
+<meta name="description" content="金型の溝をつないで、溶けたアルミを製品まで流し込むミニゲーム。管をタップで回して、湯が冷める前に鋳込み！ 口が開いていると湯漏れ。スマホのブラウザでそのまま遊べます。">
+<link rel="canonical" href="https://mikoshiya-dx.com/game/yoto/">
+<link rel="icon" href="/assets/favicon-v4.ico" sizes="any"><link rel="icon" href="/assets/icon-512-v4.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="溶湯を流し込め！">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="株式会社ミコシヤ"><meta property="og:url" content="https://mikoshiya-dx.com/game/yoto/">
+<meta property="og:title" content="溶湯を流し込め！｜ミコシヤのミニゲーム｜株式会社ミコシヤ"><meta property="og:description" content="金型の溝をつないで、溶けたアルミを製品まで流し込むミニゲーム。管をタップで回して、湯が冷める前に鋳込み！ 口が開いていると湯漏れ。スマホのブラウザでそのまま遊べます。"><meta property="og:image" content="https://mikoshiya-dx.com/game/yoto/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="溶湯を流し込め！｜ミコシヤのミニゲーム｜株式会社ミコシヤ"><meta name="twitter:description" content="金型の溝をつないで、溶けたアルミを製品まで流し込むミニゲーム。管をタップで回して、湯が冷める前に鋳込み！ 口が開いていると湯漏れ。スマホのブラウザでそのまま遊べます。"><meta name="twitter:image" content="https://mikoshiya-dx.com/game/yoto/ogp.jpg">
+<script>if(location.hostname==='mikoshiya-dx.com'){window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config','G-KVWF6G85FC');var g=document.createElement('script');g.async=true;g.src='https://www.googletagmanager.com/gtag/js?id=G-KVWF6G85FC';document.head.appendChild(g)}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f3550">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap">
+<style>
+/* VOICE  遊び。鋳造の人が「あるある」と笑う
+   PICTURE 鋼の金型。彫られた湯道に、橙色の湯が走り、冷えて銀になる
+   COLOUR 金型の紺鉄・湯の橙・注意の黄・漏れの赤
+   LAYOUT スマホ 1 画面：看板 → 表示器 → 盤 → 鋳込みボタン */
+:root{color-scheme:light;--steel:#1f3550;--deep:#152539;--ivory:#f3efe2;--ink:#1b2230;--yellow:#ffcf1f;--red:#d3262a;--hot:#ff7a1a;
+--body:"Zen Kaku Gothic New","Hiragino Sans","BIZ UDGothic","Yu Gothic",sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--steel);color:var(--ink);font:500 16px/1.5 var(--body);overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.app{height:100%;max-width:520px;margin:0 auto;padding:10px 10px 12px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;position:relative}
+header{display:flex;align-items:flex-end;gap:8px}
+.sign{flex:1}
+.co{font-weight:900;font-size:14px;line-height:1.2;color:var(--yellow)}
+h1{margin:2px 0 0;font:900 clamp(24px,7.6vw,33px)/1.12 var(--body);color:#fff;white-space:nowrap}
+.rec{border-radius:6px;background:#fff;border:3px solid var(--hot);color:#a8480a;font-weight:900;font-size:13px;padding:0 8px;text-align:center;white-space:nowrap;line-height:1.3}
+.rec b{display:block;font-size:22px;color:var(--ink);font-variant-numeric:tabular-nums}
+.panel{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:8px}
+.lcd{background:#0b1626;border-radius:6px;color:#bfe3ff;padding:3px 10px 4px;display:flex;align-items:baseline;justify-content:space-between;gap:6px;box-shadow:inset 0 2px 0 #050b14;position:relative;overflow:hidden}
+.lcd span{font-size:13px;font-weight:700;white-space:nowrap}
+.lcd b{font:900 22px/1.6 var(--body);font-variant-numeric:tabular-nums;white-space:nowrap}
+.lcd.temp b{color:#ffb35c}
+.lcd.temp.cold b{color:#ff6b6b;animation:blink .6s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.lcd i{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,#ff4d1a,#ffcf1f);width:100%}
+.bed{position:relative;display:grid;place-items:center}
+canvas{display:block;touch-action:none;cursor:pointer;border-radius:10px}
+.hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);background:var(--yellow);font-weight:900;font-size:14px;padding:6px 14px;border-radius:999px;white-space:nowrap;pointer-events:none;box-shadow:0 3px 0 #a98500}
+.pour{min-height:58px;border-radius:10px;background:var(--hot);color:#fff;font-weight:900;font-size:22px;box-shadow:0 4px 0 #a83d00;text-shadow:0 1px 0 #a83d00;width:100%}
+.pour:active{transform:translateY(3px);box-shadow:none}
+.pour:disabled{opacity:.55}
+.over{position:absolute;inset:0;z-index:7;overflow:hidden;background:var(--deep);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:space-between}
+.over>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.over>.top{position:relative;padding:14px 20px 40px;background:linear-gradient(#152539d9,#15253900)}
+.over>section{position:relative;padding:70px 22px 22px;background:linear-gradient(#15253900,#152539e6 30%,#152539)}
+.over .co{font-size:16px}
+.over h2{margin:2px 0 0;text-shadow:0 3px 0 #0b1626;font:900 clamp(34px,10.4vw,60px)/1.1 var(--body);white-space:nowrap}
+.over .pic{margin:14px auto 6px;width:min(300px,80%)}
+.how{margin:4px auto 14px;text-align:left;max-width:340px;font-weight:700;line-height:1.6;padding:0;list-style:none;counter-reset:n}
+.how li{position:relative;padding-left:34px;margin:5px 0}
+.how li::before{counter-increment:n;content:counter(n);position:absolute;left:0;top:1px;width:24px;height:24px;border-radius:50%;background:var(--yellow);color:var(--ink);font-weight:900;font-size:14px;display:grid;place-items:center}
+.go{min-height:58px;border-radius:10px;background:var(--hot);color:#fff;font-weight:900;font-size:22px;box-shadow:0 4px 0 #a83d00;padding:0 28px;margin:6px auto 0;min-width:220px}
+.go:active{transform:translateY(3px);box-shadow:none}
+.sub{color:#cfdcea;font-weight:700;font-size:14px;margin-top:12px}
+.over small{display:block;margin-top:10px;font-size:12px;line-height:1.5;color:#cdd5e4}
+.over section a{display:inline-block;padding:10px;color:#fff;font-weight:700;font-size:14px;text-underline-offset:3px}
+.res{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#0b1626cc;padding:16px}
+.card{background:var(--ivory);border-radius:14px;padding:0 0 18px;overflow:hidden;text-align:center;width:min(360px,100%);box-shadow:0 6px 0 #050b14;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{from{transform:scale(.8);opacity:0}}
+.card img{display:block;width:100%;aspect-ratio:1;max-height:40vh;object-fit:cover;object-position:50% 30%;margin-bottom:12px}
+.card>:not(img){margin-left:20px;margin-right:20px}
+.card .tag{display:inline-block;font-weight:900;font-size:14px;padding:2px 12px;border-radius:999px;background:#159a55;color:#fff}
+.card.ng .tag{background:var(--red)}
+.card h3{margin:6px 0 4px;font:900 40px/1.15 var(--body)}
+.card p{margin:4px 0;font-weight:700}
+.card .nums{display:flex;justify-content:center;gap:18px;margin:10px 0 4px;font-weight:700;font-size:14px}
+.card .nums b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.card .new{color:var(--red);font-weight:900}
+.card .go{width:calc(100% - 40px);min-width:0;margin-top:12px}
+@media (prefers-reduced-motion:reduce){.card{animation:none}.lcd.temp.cold b{animation:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="sign"><div class="co">ミコシヤ鋳造製作所</div><h1>溶湯を流し込め！</h1></div>
+    <div class="rec">連続良品<b id="best">0</b></div>
+  </header>
+  <div class="panel">
+    <div class="lcd temp" id="tempBox"><span>湯温</span><b id="temp">720℃</b><i id="tbar"></i></div>
+    <div class="lcd"><span>ショット</span><b id="shot">1</b></div>
+    <div class="lcd"><span>製品</span><b id="prod">1</b></div>
+  </div>
+  <div class="bed" id="bed">
+    <canvas id="cv" aria-label="金型の盤。管をタップすると 90 度回ります"></canvas>
+    <div class="hint" id="hint">管をタップで回す</div>
+  </div>
+  <button class="pour" id="pour">鋳込み！</button>
+
+  <div class="res" id="res" hidden><div class="card" id="card"></div></div>
+
+  <div class="over" id="title">
+    <img src="g_title.webp" alt="">
+    <div class="top"><div class="co">ミコシヤ鋳造製作所</div><h2>溶湯を流し込め！</h2></div>
+    <section>
+    <ol class="how">
+      <li>管をタップすると 90 度回る。</li>
+      <li>とりべ（上）から、型の中の製品（ふち）まで、湯の通り道をつなぐ。</li>
+      <li>湯が冷める前に「鋳込み！」。口が開いたままだと湯漏れ。</li>
+    </ol>
+    <button class="go" id="start">はじめる</button>
+    <div class="sub" id="tbest"></div><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><a href="/apps.html">ミコシヤのアプリとミニゲーム一覧へ</a>
+    </section>
+  </div>
+</div>
+<script>
+{
+const $=id=>document.getElementById(id);
+const cv=$('cv'),ctx=cv.getContext('2d'),bed=$('bed');
+const D=[[0,-1],[1,0],[0,1],[-1,0]];          // 上 右 下 左（ビット 1 2 4 8）
+const rot=m=>((m<<1)|(m>>3))&15, opp=d=>(d+2)%4;
+const T0=720,T1=640;                          // 湯温：はじめ と 限界
+const LV=[[4,4,1],[5,5,1],[5,6,2],[6,6,2],[6,7,3],[6,8,3],[7,8,3]];
+const PIC={ok:'g_ok.webp',leak:'g_leak.webp',cold:'g_cold.webp',miss:'g_miss.webp'};
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let best=0;try{best=+localStorage.getItem('yu_best')||0}catch(e){}
+let g=null,shot=1,streak=0,state='title',cs=40,ox=0,oy=0,flowP=0,flowRes=null,cool=0,t0=0,limit=60,endT=0,poured=0;
+
+const rnd=n=>Math.floor(Math.random()*n);
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
+function randTile(){const r=Math.random();return r<.45?3:r<.8?5:7}
+
+function gen(W,H,K){
+  for(let t=0;t<400;t++){
+    const sx=rnd(W),cand=[];
+    for(let x=0;x<W;x++)cand.push({x,y:H-1,d:2});
+    for(let y=Math.ceil(H/3);y<H;y++){cand.push({x:0,y,d:3});cand.push({x:W-1,y,d:1})}
+    shuffle(cand);const cav=[];
+    for(const c of cand){if(cav.length>=K)break;if(c.y===0&&c.x===sx)continue;
+      if(cav.some(o=>Math.abs(o.x-c.x)+Math.abs(o.y-c.y)<3))continue;cav.push(c)}
+    if(cav.length<K)continue;
+    const N=W*H,par=new Array(N).fill(-1),seen=new Array(N).fill(false),st=[sx];seen[sx]=true;
+    while(st.length){const c=st[st.length-1],x=c%W,y=(c/W)|0,nb=[];
+      for(let d=0;d<4;d++){const nx=x+D[d][0],ny=y+D[d][1];if(nx<0||ny<0||nx>=W||ny>=H)continue;const ni=ny*W+nx;if(!seen[ni])nb.push(ni)}
+      if(!nb.length){st.pop();continue}const ni=nb[rnd(nb.length)];seen[ni]=true;par[ni]=c;st.push(ni)}
+    const keep=new Set([sx]);
+    for(const c of cav){let i=c.y*W+c.x;while(i!==-1&&!keep.has(i)){keep.add(i);i=par[i]}}
+    if(keep.size<N*(t<200?.5:.3)||keep.size>N*.85)continue;
+    const sol=new Array(N).fill(0);
+    for(const i of keep){const p=par[i];if(p<0)continue;
+      const dx=(p%W)-(i%W),dy=((p/W)|0)-((i/W)|0),d=D.findIndex(v=>v[0]===dx&&v[1]===dy);
+      sol[i]|=1<<d;sol[p]|=1<<opp(d)}
+    sol[sx]|=1;for(const c of cav)sol[c.y*W+c.x]|=1<<c.d;
+    const cur=sol.map((m,i)=>{if(!keep.has(i))m=randTile();for(let k=rnd(4);k>0;k--)m=rot(m);return m});
+    const o={W,H,sx,cav,cur,sol,ang:new Array(N).fill(0),size:keep.size};
+    if(judge(o).ok)continue;
+    return o;
+  }
+}
+
+function judge(o){
+  const {W,H,cur}=o,dist=new Array(W*H).fill(-1),leaks=[],hit=new Map();let max=0;
+  if(!(cur[o.sx]&1))return {dist,leaks:[{x:o.sx,y:0,d:0,t:0,sprue:1}],hit,max:0,ok:false};
+  dist[o.sx]=0;const q=[o.sx];
+  while(q.length){const c=q.shift(),x=c%W,y=(c/W)|0;
+    for(let d=0;d<4;d++){if(!(cur[c]&(1<<d)))continue;const nx=x+D[d][0],ny=y+D[d][1];
+      if(nx<0||ny<0||nx>=W||ny>=H){if(c===o.sx&&d===0)continue;
+        const k=o.cav.findIndex(v=>v.x===x&&v.y===y&&v.d===d);
+        if(k>=0){if(!hit.has(k))hit.set(k,dist[c]+1)}else leaks.push({x,y,d,t:dist[c]});continue}
+      const ni=ny*W+nx;if(!(cur[ni]&(1<<opp(d)))){leaks.push({x,y,d,t:dist[c]});continue}
+      if(dist[ni]<0){dist[ni]=dist[c]+1;max=Math.max(max,dist[ni]);q.push(ni)}}}
+  for(const v of hit.values())max=Math.max(max,v);
+  return {dist,leaks,hit,max,ok:!leaks.length&&hit.size===o.cav.length};
+}
+
+function newShot(){
+  const L=LV[Math.min(shot,LV.length)-1];
+  g=gen(L[0],L[1],L[2]);
+  const mult=shot<=LV.length?1:Math.max(.7,1-(shot-LV.length)*.05);
+  limit=Math.round((12+g.size*1.7)*mult);
+  t0=performance.now();state='play';flowRes=null;flowP=0;cool=0;
+  $('shot').textContent=shot;$('prod').textContent=g.cav.length;$('pour').disabled=false;
+  $('hint').hidden=shot>1;$('res').hidden=true;
+  fit();
+}
+
+function fit(){
+  if(!g)return;const r=bed.getBoundingClientRect(),m=.9;
+  cs=Math.floor(Math.min(r.width/(g.W+2*m),r.height/(g.H+2*m),72));
+  const w=Math.round(cs*(g.W+2*m)),h=Math.round(cs*(g.H+2*m)),dpr=Math.min(devicePixelRatio||1,3);
+  cv.width=w*dpr;cv.height=h*dpr;cv.style.width=w+'px';cv.style.height=h+'px';
+  ctx.setTransform(dpr,0,0,dpr,0,0);ox=cs*m;oy=cs*m;
+}
+addEventListener('resize',fit);
+
+const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')';
+const HOT=[255,138,30],SIL=[214,221,228];
+function metal(t){return mix(HOT,SIL,Math.min(1,cool))}
+
+function rr(x,y,w,h,r){ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)}
+
+function drawPipe(m,cx,cy,a,inner,glow){
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(a);ctx.lineCap='butt';
+  const s=cs/2,seg=(w,c)=>{ctx.strokeStyle=ctx.fillStyle=c;ctx.lineWidth=w;ctx.beginPath();for(let d=0;d<4;d++)if(m&(1<<d)){ctx.moveTo(0,0);ctx.lineTo(D[d][0]*s,D[d][1]*s)}ctx.stroke();ctx.beginPath();ctx.arc(0,0,w/2,0,7);ctx.fill()};
+  seg(cs*.38,'#26313d');
+  if(glow){ctx.shadowColor='#ffb02e';ctx.shadowBlur=cs*.35}
+  seg(cs*.22,inner);ctx.shadowBlur=0;
+  ctx.restore();
+}
+
+function draw(now){
+  requestAnimationFrame(draw);
+  if(!g)return;
+  const {W,H}=g,w=cv.width,h=cv.height;
+  ctx.clearRect(0,0,w,h);
+  // 金型
+  const gr=ctx.createLinearGradient(0,0,0,cs*(H+2));gr.addColorStop(0,'#5a6a7b');gr.addColorStop(1,'#3b4856');
+  ctx.fillStyle=gr;rr(0,0,cs*(W+1.8),cs*(H+1.8),12);ctx.fill();
+  // 湯温
+  let T=T0;
+  if(state==='play'){const e=(now-t0)/1000;T=T0-(T0-T1)*Math.min(1,e/limit);
+    if(e>=limit){finish('cold');}}
+  else T=poured||T0;
+  if(state!=='title'){$('temp').textContent=Math.round(T)+'℃';$('tbar').style.width=((T-T1)/(T0-T1)*100)+'%';
+    $('tempBox').classList.toggle('cold',state==='play'&&T<T1+16)}
+  // 流れ
+  if(state==='flow'){flowP+=reduce?99:0.12;if(flowP>flowRes.max+1.2){cool=Math.min(1,cool+.025);if(cool>=1&&!endT){endT=now}}
+    if(endT&&now-endT>350){showRes()}}
+  const live=state==='play'?judge(g):null;
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
+    const i=y*W+x,px=ox+x*cs,py=oy+y*cs;
+    ctx.fillStyle='#8e9aa6';rr(px+1.5,py+1.5,cs-3,cs-3,5);ctx.fill();
+    ctx.fillStyle='#a3aeb9';rr(px+1.5,py+1.5,cs-3,cs*.18,5);ctx.fill();
+    g.ang[i]*=.72;if(Math.abs(g.ang[i])<.01)g.ang[i]=0;
+    let inner='#475564',glow=false;
+    if(live&&live.dist[i]>=0)inner='#6d8aa3';
+    if(flowRes&&flowRes.dist[i]>=0&&flowRes.dist[i]<=flowP){inner=metal();glow=cool<.6}
+    drawPipe(g.cur[i],px+cs/2,py+cs/2,g.ang[i],inner,glow);
+  }
+  // とりべと湯口
+  const sx=ox+g.sx*cs+cs/2;
+  ctx.fillStyle='#26313d';ctx.beginPath();ctx.moveTo(sx-cs*.36,oy-cs*.42);ctx.lineTo(sx+cs*.36,oy-cs*.42);ctx.lineTo(sx+cs*.15,oy+2);ctx.lineTo(sx-cs*.15,oy+2);ctx.fill();
+  const pouring=state==='flow'&&flowP<flowRes.max+1.2;
+  ctx.save();ctx.translate(sx-cs*.55,oy-cs*.62);ctx.rotate(pouring?-.5:-.15);
+  ctx.fillStyle='#7b8794';ctx.beginPath();ctx.moveTo(-cs*.32,-cs*.26);ctx.lineTo(cs*.32,-cs*.26);ctx.lineTo(cs*.24,cs*.18);ctx.lineTo(-cs*.24,cs*.18);ctx.fill();
+  ctx.fillStyle=pouring||state==='play'?'#ff8a1e':'#7b8794';ctx.fillRect(-cs*.28,-cs*.28,cs*.56,cs*.07);
+  ctx.strokeStyle='#7b8794';ctx.lineWidth=cs*.1;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-cs*.3,-cs*.1);ctx.lineTo(-cs*.75,-cs*.25);ctx.stroke();
+  ctx.restore();
+  if(pouring){ctx.strokeStyle='#ff8a1e';ctx.lineWidth=cs*.12;ctx.lineCap='round';ctx.shadowColor='#ffb02e';ctx.shadowBlur=cs*.3;
+    ctx.beginPath();ctx.moveTo(sx-cs*.3,oy-cs*.72);ctx.quadraticCurveTo(sx,oy-cs*.6,sx,oy);ctx.stroke();ctx.shadowBlur=0}
+  // 製品（キャビティ）
+  g.cav.forEach((c,k)=>{
+    const cx=ox+c.x*cs+cs/2+D[c.d][0]*cs*.95,cy=oy+c.y*cs+cs/2+D[c.d][1]*cs*.95;
+    const v=c.d%2===0,bw=v?cs*.86:cs*.62,bh=v?cs*.62:cs*.86;
+    ctx.fillStyle='#26313d';rr(cx-bw/2,cy-bh/2,bw,bh,6);ctx.fill();
+    let f=null;if(flowRes&&flowRes.hit.has(k)&&flowRes.hit.get(k)<=flowP)f=metal();
+    if(f){ctx.fillStyle=f;if(cool<.6){ctx.shadowColor='#ffb02e';ctx.shadowBlur=cs*.4}rr(cx-bw/2+3,cy-bh/2+3,bw-6,bh-6,4);ctx.fill();ctx.shadowBlur=0}
+    ctx.fillStyle=f?'#3b2a16':'#9fb0c0';ctx.font='900 '+Math.round(cs*.34)+'px '+getComputedStyle(document.body).fontFamily;
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('ABC'[k],cx,cy+1);
+    if(state==='done'&&!(flowRes.hit.has(k))){ctx.strokeStyle='#ff3b3b';ctx.lineWidth=3;rr(cx-bw/2,cy-bh/2,bw,bh,6);ctx.stroke()}
+  });
+  // 湯漏れ
+  if(flowRes)for(const l of flowRes.leaks){if(l.t>flowP)continue;
+    const ex=l.sprue?sx:ox+l.x*cs+cs/2+D[l.d][0]*cs*.5,ey=l.sprue?oy:oy+l.y*cs+cs/2+D[l.d][1]*cs*.5,s=Math.min(1,(flowP-l.t)/1.5);
+    ctx.fillStyle=cool<.6?'#ff8a1e':'#ff3b3b';ctx.globalAlpha=.9;
+    for(let j=0;j<5;j++){const a=j*1.3+l.x,r=cs*(.1+.12*s)*(j?0.55:1);ctx.beginPath();ctx.arc(ex+Math.cos(a)*cs*.2*s*(j?1:0),ey+Math.sin(a)*cs*.2*s*(j?1:0),r,0,7);ctx.fill()}
+    ctx.globalAlpha=1}
+}
+
+cv.addEventListener('pointerdown',e=>{
+  if(state!=='play')return;const r=cv.getBoundingClientRect();
+  const x=Math.floor((e.clientX-r.left-ox)/cs),y=Math.floor((e.clientY-r.top-oy)/cs);
+  if(x<0||y<0||x>=g.W||y>=g.H)return;const i=y*g.W+x;
+  g.cur[i]=rot(g.cur[i]);g.ang[i]-=Math.PI/2;$('hint').hidden=true;
+});
+
+function finish(kind){
+  if(state!=='play')return;
+  const e=(performance.now()-t0)/1000;poured=T0-(T0-T1)*Math.min(1,e/limit);
+  $('pour').disabled=true;$('tempBox').classList.remove('cold');
+  if(kind==='cold'){flowRes={dist:new Array(g.W*g.H).fill(-1),leaks:[],hit:new Map(),max:0,ok:false,cold:1};state='done';cool=1;setTimeout(showRes,500);return}
+  flowRes=judge(g);flowP=0;cool=0;endT=0;state='flow';
+}
+$('pour').onclick=()=>finish('pour');
+
+function showRes(){
+  if(state==='result')return;state='done';
+  const r=flowRes,ok=r.ok;let h,p,tag,img='';
+  if(r.cold){img=PIC.cold;tag='不良';h='湯が冷えた…';p='鋳込む前に、湯が固まりはじめた。'}
+  else if(ok){img=PIC.ok;tag='良品';h='良品！';p=Math.round(poured)+'℃ で鋳込み。湯がきれいに回った。'}
+  else if(r.leaks.length){img=PIC.leak;tag='不良';h='湯漏れ！';p='ふさがっていない口から、湯がもれた。'}
+  else{img=PIC.miss;const miss=g.cav.map((c,k)=>r.hit.has(k)?'':'ABC'[k]).join('');tag='不良';h='湯回り不良';p='製品 '+miss.split('').join('・')+' まで湯が届かなかった（欠肉）。'}
+  let isNew=false;
+  if(ok){streak++;if(streak>best){best=streak;isNew=true;try{localStorage.setItem('yu_best',best)}catch(e){}}}
+  $('best').textContent=best;
+  setTimeout(()=>{state='result';
+    $('card').className='card'+(ok?'':' ng');
+    $('card').innerHTML=(img?'<img src="'+img+'" alt="">':'')+'<span class="tag">'+tag+'</span><h3>'+h+'</h3><p>'+p+'</p>'+
+      '<div class="nums"><div>連続良品<b>'+streak+'</b></div><div>最高記録<b>'+best+'</b></div></div>'+
+      (isNew&&streak>1?'<p class="new">最高記録を更新！</p>':'')+
+      '<button class="go" id="next">'+(ok?'次のショット':'はじめから')+'</button>';
+    $('res').hidden=false;
+    $('next').onclick=()=>{if(ok)shot++;else{shot=1;streak=0}newShot()};
+    $('next').focus();
+  },ok?200:700);
+}
+
+$('best').textContent=best;
+$('tbest').textContent=best?'最高記録　連続良品 '+best:'';
+$('start').onclick=()=>{$('title').hidden=true;shot=1;streak=0;newShot()};
+requestAnimationFrame(draw);
+
+}
+</script>
+</body>
+</html>
