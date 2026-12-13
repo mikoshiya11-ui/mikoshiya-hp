@@ -246,3 +246,6 @@
 @media(max-width:1199px){.tv4-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1023px){.tv4-inner{width:calc(100% - 44px)}.tv4-top{height:110px}}
 @media(max-width:650px){.tv4-do{padding:28px 0 40px}.tv4-inner{width:calc(100% - 36px)}.tv4-cards{grid-template-columns:minmax(0,1fr);gap:12px}.tv4-top{height:104px}}
+
+/* 1023px 以下のフッター：7 つの行き先を 4 つずつの列に（「お問い合わせ」だけ下の段に落ちないように） */
+@media(max-width:1023px){body.top-v2 .footer-links{display:grid;grid-template-columns:repeat(4,max-content);gap:0 14px}}

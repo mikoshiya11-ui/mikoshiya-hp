@@ -196,3 +196,6 @@
 
 /* 背景：紺の所に薄い方眼（120px・画面に固定） */
 main{background:url(bp-grid-d.svg) 0 0/120px fixed}
+
+/* 進め方の下の「くわしく見る →」（開発の流れへ） */
+.sv2-more{margin:24px auto 0}

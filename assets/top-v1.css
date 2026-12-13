@@ -102,3 +102,6 @@
  body.top-v1 .footer-top{gap:20px}
  body.top-v1 .footer-links{gap:0 12px;flex-wrap:nowrap}
 }
+
+/* 1023px 以下のフッター：7 つの行き先を 4 つずつの列に（「お問い合わせ」だけ下の段に落ちないように） */
+@media(max-width:1023px){body.top-v1 .footer-links{display:grid;grid-template-columns:repeat(4,max-content);gap:0 14px}}
