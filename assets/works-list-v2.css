@@ -131,3 +131,8 @@
 /* 実績の説明文（2026-12-12 に HOME の札から移した） */
 .wl-desc{margin:12px 0 0;color:#33475F;font-size:.95rem;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:650px){.wl-desc{font-size:.9rem}}
+
+/* 背景：紺の所に薄い方眼（120px・画面に固定） */
+main{background:url(bp-grid-d.svg) 0 0/120px fixed}
+/* 1024px 以上：「現場 × AI × システム。」の左右に部品の図面（正面・側面／平面・穴の詳細） */
+@media(min-width:1024px){.wl-message{position:relative;isolation:isolate}.wl-message:before,.wl-message:after{content:"";position:absolute;z-index:-1;top:50%;width:min(22%,290px);aspect-ratio:5/2;transform:translateY(-50%);background:center/contain no-repeat;opacity:.3;pointer-events:none}.wl-message:before{left:0;background-image:url(bp-block-a-w.svg)}.wl-message:after{right:0;background-image:url(bp-block-b-w.svg)}}

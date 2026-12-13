@@ -180,3 +180,6 @@
  .sec-steps h3{font-size:1.16rem}
  .sec-steps p{font-size:.84rem}
 }
+
+/* 背景：紺の所に薄い方眼（120px・画面に固定） */
+main{background:url(bp-grid-d.svg) 0 0/120px fixed}

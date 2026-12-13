@@ -130,3 +130,8 @@
 .ab-val-img{display:block;width:100%;height:auto;aspect-ratio:3/2;border:1px solid #DCE8F4;border-radius:8px;background:#fff;object-fit:cover}
 .ab-val-img+.ab-value-no{margin-top:14px}
 @media(max-width:650px){.ab-val-img{max-width:360px}}
+
+/* 背景：紺の所に薄い方眼（120px・画面に固定） */
+main{background:url(bp-grid-d.svg) 0 0/120px fixed}
+/* 1280px 以上：文の右の空きに白い線の図面（フランジ・歯車） */
+@media(min-width:1280px){.ab-intro,.ab-team{position:relative;isolation:isolate}.ab-intro:after,.ab-team:after{content:"";position:absolute;z-index:-1;top:50%;aspect-ratio:560/460;transform:translateY(-50%);background:center/contain no-repeat;opacity:.3;pointer-events:none}.ab-intro:after{right:-20px;width:min(19%,270px);background-image:url(bp-flange-w.svg)}.ab-team:after{right:0;width:min(27%,400px);background-image:url(bp-gears-w.svg)}}

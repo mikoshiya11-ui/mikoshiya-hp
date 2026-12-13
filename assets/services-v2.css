@@ -193,3 +193,6 @@
  #service-02 .sv2-card-img{object-position:100% 20%}
  #service-03 .sv2-card-img{object-position:30% 30%}
 }
+
+/* 背景：紺の所に薄い方眼（120px・画面に固定） */
+main{background:url(bp-grid-d.svg) 0 0/120px fixed}
