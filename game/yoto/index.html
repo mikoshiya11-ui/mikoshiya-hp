@@ -65,7 +65,10 @@ canvas{display:block;touch-action:none;cursor:pointer;border-radius:10px}
 .go:active{transform:translateY(3px);box-shadow:none}
 .sub{color:#cfdcea;font-weight:700;font-size:14px;margin-top:12px}
 .over small{display:block;margin-top:10px;font-size:12px;line-height:1.5;color:#cdd5e4}
-.over section a{display:inline-block;padding:10px;color:#fff;font-weight:700;font-size:14px;text-underline-offset:3px}
+.hpnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin:12px auto 0}
+.hpnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border:1.5px solid #13233f;border-radius:10px;background:#fff;color:#13233f;font-weight:700;font-size:14px;line-height:1.3;text-align:center;text-decoration:none}
+#title .hpnav a{background:#13233f;border-color:#ffffff73;color:#fff}
+.hpnav.sm{margin-top:10px;gap:6px}.hpnav.sm a{font-size:13px;padding:6px 4px;white-space:nowrap}
 .res{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:#0b1626cc;padding:16px}
 .card{background:var(--ivory);border-radius:14px;padding:0 0 18px;overflow:hidden;text-align:center;width:min(360px,100%);box-shadow:0 6px 0 #050b14;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
 @keyframes pop{from{transform:scale(.8);opacity:0}}
@@ -85,7 +88,7 @@ canvas{display:block;touch-action:none;cursor:pointer;border-radius:10px}
 #title .home p{margin:0;font-size:12px;line-height:1.55;font-weight:500;color:#cdd5e4}
 #title .home button{min-height:44px;border-radius:10px;background:#f2b705;color:#13233f;font-weight:700;font-size:15px}
 #title{overflow-y:auto}
-@media (max-height:720px){#title>section{padding-top:36px}#title>.top{padding-bottom:24px}}
+@media (max-height:720px){#title>section{padding-top:20px}#title>.top{padding-bottom:16px}#title small{margin-top:6px}}
 </style>
 </head>
 <body>
@@ -118,7 +121,7 @@ canvas{display:block;touch-action:none;cursor:pointer;border-radius:10px}
       <li>湯が冷める前に「鋳込み！」。口が開いたままだと湯漏れ。</li>
     </ol>
     <button class="go" id="start">はじめる</button>
-    <div class="sub" id="tbest"></div><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><a href="/apps.html">ミコシヤのアプリとミニゲーム一覧へ</a><div class="home"><b>ホーム画面に置くと、アプリのように使えます</b><button id="inst" hidden>ホーム画面に置く</button><p>iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div>
+    <div class="sub" id="tbest"></div><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><div role="navigation" class="hpnav" aria-label="株式会社ミコシヤのホームページ"><a href="/">ミコシヤの HP を見る</a><a href="/apps.html">ほかのアプリ・ゲーム</a></div><div class="home"><b>ホーム画面に置くと、アプリのように使えます</b><button id="inst" hidden>ホーム画面に置く</button><p>iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div>
     </section>
   </div>
 </div>
@@ -307,7 +310,7 @@ function showRes(){
     $('card').innerHTML=(img?'<img src="'+img+'" alt="">':'')+'<span class="tag">'+tag+'</span><h3>'+h+'</h3><p>'+p+'</p>'+
       '<div class="nums"><div>連続良品<b>'+streak+'</b></div><div>最高記録<b>'+best+'</b></div></div>'+
       (isNew&&streak>1?'<p class="new">最高記録を更新！</p>':'')+
-      '<button class="go" id="next">'+(ok?'次のショット':'はじめから')+'</button>';
+      '<button class="go" id="next">'+(ok?'次のショット':'はじめから')+'</button>'+'<div role="navigation" class="hpnav sm" aria-label="株式会社ミコシヤのホームページ"><a href="/">ミコシヤの HP を見る</a><a href="/apps.html">ほかのアプリ・ゲーム</a></div>';
     $('res').hidden=false;
     $('next').onclick=()=>{if(ok)shot++;else{shot=1;streak=0}newShot()};
     $('next').focus();

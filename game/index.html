@@ -85,7 +85,10 @@ canvas{display:block}
 .title h2{margin:0;font:900 clamp(44px,14.6vw,74px)/1.1 var(--body);white-space:nowrap}
 .title p{margin:4px 0 14px;font-weight:700}
 .title small{display:block;margin-top:12px;font-size:12px;line-height:1.5;color:#cdd5e4}
-.title a{display:inline-block;padding:13px 10px;color:#fff;font-weight:700;font-size:14px;text-underline-offset:3px}
+.hpnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:340px;margin:12px auto 0}
+.hpnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border:1.5px solid #13233f;border-radius:10px;background:#fff;color:#13233f;font-weight:700;font-size:14px;line-height:1.3;text-align:center;text-decoration:none}
+#title .hpnav a{background:#13233f;border-color:#ffffff73;color:#fff}
+.hpnav.sm{margin-top:10px;gap:6px}.hpnav.sm a{font-size:13px;padding:6px 4px;white-space:nowrap}
 .brand a{display:contents}
 .msg{background:var(--ivory);padding:18px 20px 16px;text-align:center}
 .msg h2{margin:0;font:900 clamp(27px,8.6vw,42px)/1.15 var(--body);white-space:nowrap}
@@ -137,11 +140,11 @@ dialog .go{margin-top:18px;max-width:none}
   <canvas id="fx" aria-hidden="true"></canvas>
   <section class="sheet" id="sheet" hidden>
     <div class="stage"><img id="who" alt=""><div class="board" id="board2">不良ゼロ 連続<b id="b2n"></b><span id="b2b"></span></div></div>
-    <div class="msg"><h2 id="mt"></h2><p id="mp"></p><button class="go" id="again">もう 1 個、削る</button><button class="see" id="see">盤面を見る</button></div>
+    <div class="msg"><h2 id="mt"></h2><p id="mp"></p><button class="go" id="again">もう 1 個、削る</button><button class="see" id="see">盤面を見る</button><div role="navigation" class="hpnav sm" aria-label="株式会社ミコシヤのホームページ"><a href="/">ミコシヤの HP を見る</a><a href="/apps.html">ほかのアプリ・ゲーム</a></div></div>
     <div class="brand"><a href="/" aria-label="株式会社ミコシヤのホームページへ"><img src="logo.webp" alt="株式会社ミコシヤ 現場を支える仕組みをつくる"></a></div>
   </section>
   <section class="title" id="title" aria-label="題名"><img src="g_title.webp" alt="アルミの鋳物を見せるテンチョー"><div>ミコシヤ鋳造製作所</div>
-    <section><h2>巣をよけろ！</h2><p>湯を流して、削って、不良ゼロをめざせ</p><button class="go" id="begin">はじめる</button><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><a href="/">株式会社ミコシヤのホームページへ</a><div class="home"><b>ホーム画面に置くと、アプリのように使えます</b><button id="inst" hidden>ホーム画面に置く</button><p>iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div></section></section>
+    <section><h2>巣をよけろ！</h2><p>湯を流して、削って、不良ゼロをめざせ</p><button class="go" id="begin">はじめる</button><small>ミコシヤ鋳造製作所は、ゲームの中の架空の工場です。</small><div role="navigation" class="hpnav" aria-label="株式会社ミコシヤのホームページ"><a href="/">ミコシヤの HP を見る</a><a href="/apps.html">ほかのアプリ・ゲーム</a></div><div class="home"><b>ホーム画面に置くと、アプリのように使えます</b><button id="inst" hidden>ホーム画面に置く</button><p>iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div></section></section>
   <div class="sr" id="live" aria-live="polite"></div>
 </main>
 <dialog id="dlg">
