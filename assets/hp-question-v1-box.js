@@ -15,7 +15,7 @@
     note1: '名前・メール・電話番号・会社の秘密は書かないでください',
     note2: '返事はこのブラウザでだけ読めます（平日\u00a09〜\u206018\u00a0時に順にお返しします）',
     label: '質問',
-    ph: '例）見積もりだけでも、お願いできますか？',
+    ph: '例）今使っている Excel の表は、そのまま生かせますか？',
     send: '質問を送る',
     sending: '送っています…',
     empty: '質問を書いてください。',
@@ -88,6 +88,7 @@
     f.appendChild(o.ts);
     o.send = el('button', 'hpq-send', T.send);
     o.send.type = 'submit';
+    o.send.appendChild(el('span', 0, '→')).setAttribute('aria-hidden', 'true');
     f.appendChild(o.send);
     o.msg = el('p', 'hpq-msg');
     o.msg.setAttribute('role', 'status');

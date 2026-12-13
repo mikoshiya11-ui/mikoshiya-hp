@@ -19,9 +19,8 @@
 .hpq textarea{display:block;width:100%;min-height:112px;margin-top:6px;padding:10px 12px;border:1px solid #9FB0C6;border-radius:6px;background:#fff;color:#0A1A30;font:inherit;font-size:1rem;line-height:1.6;resize:vertical}
 .hpq-hp{position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden}
 .hpq-ts{min-height:65px;margin-top:12px}
-.hpq-send{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:12px;padding:8px 20px;border:0;border-radius:999px;background:#FFD12A;color:#081A33;font:inherit;font-size:1.05rem;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(133,100,0,.25)}
-.hpq-send:hover{background:#FFDB55}
-.hpq-send:disabled{opacity:.6;cursor:wait}
+.hpq-send{display:flex;align-items:center;justify-content:center;gap:16px;width:min(100%,400px);min-height:60px;margin:12px auto 0;padding:10px 24px;border:0;border-radius:999px;background:#FFD12A;color:#081A33;font:inherit;font-size:1.2rem;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(133,100,0,.3);transition:background .2s}
+.hpq-send:hover,.hpq-send:focus-visible{background:#FFE168}
 .hpq-msg{margin:10px 0 0;color:#081A33;font-weight:700;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
 .hpq-msg:empty{display:none}
 .hpq-msg[data-ok]{color:#0F5132}

@@ -1,5 +1,5 @@
 /* 相談箱 v1 読み込み役 */
-(function(){var d=document,V='20261214A',x=d.getElementById('hpq-box'),busy=0,w=[],b,a,h=0;
+(function(){var d=document,V='20261214B',x=d.getElementById('hpq-box'),busy=0,w=[],b,a,h=0;
 if(!d.body||d.querySelector('.hpq-btn'))return;
 function need(f){var H=window.HPQ;if(H&&H.ready)return f&&f();f&&w.push(f);if(busy)return;busy=1;var k=0,c=d.createElement('link'),s=d.createElement('script');
 c.onload=s.onload=function(){if(++k>1){HPQ.init({box:x,btn:b});w.splice(0).forEach(function(g){g()})}};c.onerror=s.onerror=function(){busy=0};
