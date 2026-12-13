@@ -238,10 +238,10 @@
 .tv4-soon{color:#56697D;font-weight:500}
 .tv4-top:hover .tv4-all,.tv4-list a:hover{text-decoration:underline}
 .tv4-top:focus-visible,.tv4-list a:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
-.tv4-works .tv4-top img{object-position:80% 30%}
-.tv4-service .tv4-top img{object-position:60% 25%}
-.tv4-security .tv4-top img{object-position:55% 40%}
-.tv4-app .tv4-top img{object-position:50% 55%}
+.tv4-works .tv4-top img{object-position:center;background:#E1F0FD}
+.tv4-service .tv4-top img{object-position:center;background:#E3F6FE}
+.tv4-security .tv4-top img{object-position:center;background:#D9F0FD}
+.tv4-app .tv4-top img{object-position:center;background:#D5EEFD}
 @media(min-width:1024px){.tv4-do{padding:8px 0 12px}.tv4-head{margin-bottom:8px;font-size:1.05rem}}
 @media(max-width:1199px){.tv4-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1023px){.tv4-inner{width:calc(100% - 44px)}.tv4-top{height:110px}}
@@ -249,3 +249,6 @@
 
 /* 1023px 以下のフッター：7 つの行き先を 4 つずつの列に（「お問い合わせ」だけ下の段に落ちないように） */
 @media(max-width:1023px){body.top-v2 .footer-links{display:grid;grid-template-columns:repeat(4,max-content);gap:0 14px}}
+
+/* 下段の札の絵（平たい絵・横に 3 つの物）：枠の形が幅で変わっても物が切れないよう、絵を全部見せて余りは絵の地の色で埋める */
+.tv4-top{grid-template-rows:100%}.tv4-top img{object-fit:contain}
