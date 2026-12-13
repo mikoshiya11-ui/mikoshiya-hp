@@ -57,3 +57,11 @@
 
 /* 背景：紺の所に薄い方眼（120px・画面に固定） */
 main{background:url(bp-grid-d.svg) 0 0/120px fixed}
+
+/* HERO の大きい見出し（SERVICE の sv2-catch・sv2-lead と同じ大きさ・行間・強調の色） */
+.app-catch{margin:24px 0 0;font-size:clamp(1.8rem,3.1vw,2.8rem);font-weight:900;line-height:1.35;letter-spacing:.03em;word-break:keep-all;overflow-wrap:anywhere}
+.app-hero .app-lead{margin-top:16px;line-height:1.85}
+@media(min-width:1024px){.app-catch{margin-top:18px;font-size:clamp(1.35rem,2.2vw,2.2rem)}.app-hero .app-lead{margin-top:12px}}
+.app-nb{display:inline-block}
+/* 1024〜1279：HERO は 440px のまま。絵を 72px 右へ寄せて文の欄を広げ、見出しと文の上の空き・文の行間を少し詰めて収める（字の大きさは SERVICE と同じ） */
+@media(min-width:1024px) and (max-width:1279px){.app-hero-img{right:-72px}.app-hero:before{background:linear-gradient(90deg,#F2F8FE 27%,rgba(242,248,254,.85) 35%,rgba(242,248,254,0) 45%),linear-gradient(0deg,#E6F1FB 0%,rgba(230,241,251,0) 14%)}.app-hero-inner>p{max-width:calc(38cqw - 24px)}.app-hero-inner{padding-top:32px}.app-catch{margin-top:14px}.app-hero .app-lead{margin-top:10px;line-height:1.75}}
