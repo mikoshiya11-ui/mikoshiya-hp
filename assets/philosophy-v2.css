@@ -76,3 +76,5 @@
  .ph-flow{grid-template-columns:minmax(0,1fr)}
  .ph-hero h1{font-size:2rem}
 }
+/* 1024〜1279px：最初の文の枠が細いので字を少し小さくし、「現場を変える会社ではありません。」を 1 行に保つ */
+@media(min-width:1024px) and (max-width:1279px){.ph-catch{font-size:clamp(1rem,1.65vw,2rem)}}
