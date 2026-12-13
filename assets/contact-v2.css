@@ -143,3 +143,17 @@
 .ct-flow-list p{margin:6px 0 0;color:#33475F;font-size:.86rem;line-height:1.65;word-break:keep-all;overflow-wrap:anywhere}
 @media(max-width:650px){.ct-flow-list{padding:16px 18px 18px}.ct-hero-btn{width:100%;max-width:240px}}
 @media(prefers-reduced-motion:reduce){.ct-hero-btn{transition:none}}
+/* 背景：ページの地を空にして、下の帯の絵の空へ切れ目なくつなぐ（上ほど少し濃い青→帯の空の色）。札・フォームは白い板のまま */
+.contact-v2 main{background:radial-gradient(ellipse 420px 90px at 10% 760px,rgba(255,255,255,.38),rgba(255,255,255,0) 70%),radial-gradient(ellipse 520px 110px at 92% 1320px,rgba(255,255,255,.32),rgba(255,255,255,0) 70%),radial-gradient(ellipse 460px 100px at 22% 1980px,rgba(255,255,255,.3),rgba(255,255,255,0) 70%),linear-gradient(180deg,#5A9FEE 440px,#74B4FC 1500px) #74B4FC}
+.contact-v2 .ct-head:after{background:rgba(255,255,255,.55)}
+.contact-v2 .ct-card,.contact-v2 .ct-topics li,.contact-v2 .ct-desk{box-shadow:0 10px 26px rgba(8,26,51,.16)}
+.ct-final{background:#74B4FC}
+.ct-final:after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:64px;background:linear-gradient(180deg,#74B4FC,rgba(116,180,252,0));pointer-events:none}
+@media(min-width:651px){.ct-final:before{background:radial-gradient(ellipse 54% 46% at 50% 34%,rgba(5,14,28,.5),rgba(5,14,28,.28) 50%,rgba(5,14,28,0) 100%)}}
+@media(max-width:650px){.ct-final{color:var(--navy)}.ct-final h2{color:var(--navy)}.ct-final:after{display:none}}
+/* HERO の下の端（#E6F1FB）から少しずつ空色へ。HERO の下の線を消し、相談の札の上に白→透明の幕を敷く */
+.contact-v2 main{overflow-x:clip}
+.contact-v2 .ct-hero{border-bottom-color:#E6F1FB}
+.contact-v2 .ct-section-topics{position:relative;isolation:isolate;margin-top:0;padding-top:40px}
+.contact-v2 .ct-section-topics:before{content:"";position:absolute;z-index:-1;top:0;left:-100vw;right:-100vw;height:340px;background:linear-gradient(180deg,#E6F1FB 0,rgba(230,241,251,.82) 18%,rgba(230,241,251,.5) 45%,rgba(230,241,251,.18) 75%,rgba(230,241,251,0) 100%);pointer-events:none}
+@media(min-width:1024px){.contact-v2 .ct-hero:after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;height:64px;background:linear-gradient(0deg,#E6F1FB,rgba(230,241,251,0));pointer-events:none}}
