@@ -14,7 +14,6 @@
 .ct-section{margin-top:40px}
 .ct-head{display:flex;align-items:center;gap:14px;margin:0;color:var(--navy);font-size:clamp(1.35rem,2.2vw,1.8rem);font-weight:900;line-height:1.3;letter-spacing:.02em}
 .ct-head:before{content:"";flex:none;width:44px;height:4px;background:var(--gold)}
-.ct-head:after{content:"";flex:1;height:1px;background:#BBD5EC}
 /* 相談内容：ABOUT の札と同じ、金の上線の白い札 */
 /* 5 枚なので 3＋2 の 2 段にし、下の段を中央へ寄せる */
 .ct-topics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0 0;padding:0;list-style:none}
@@ -145,7 +144,6 @@
 @media(prefers-reduced-motion:reduce){.ct-hero-btn{transition:none}}
 /* 背景：ページの地を空にして、下の帯の絵の空へ切れ目なくつなぐ（上ほど少し濃い青→帯の空の色）。札・フォームは白い板のまま */
 .contact-v2 main{background:radial-gradient(ellipse 420px 90px at 10% 760px,rgba(255,255,255,.38),rgba(255,255,255,0) 70%),radial-gradient(ellipse 520px 110px at 92% 1320px,rgba(255,255,255,.32),rgba(255,255,255,0) 70%),radial-gradient(ellipse 460px 100px at 22% 1980px,rgba(255,255,255,.3),rgba(255,255,255,0) 70%),linear-gradient(180deg,#5A9FEE 440px,#74B4FC 1500px) #74B4FC}
-.contact-v2 .ct-head:after{background:rgba(255,255,255,.55)}
 .contact-v2 .ct-card,.contact-v2 .ct-topics li,.contact-v2 .ct-desk{box-shadow:0 10px 26px rgba(8,26,51,.16)}
 .ct-final{background:#74B4FC}
 .ct-final:after{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:64px;background:linear-gradient(180deg,#74B4FC,rgba(116,180,252,0));pointer-events:none}
