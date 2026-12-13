@@ -1,0 +1,15 @@
+{
+  "name": "検査の目｜ミコシヤのミニゲーム",
+  "short_name": "検査の目",
+  "description": "流れてくるアルミの鋳物から不良を見つけて、黄箱と赤箱へ仕分けるミニゲーム",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#16191d",
+  "theme_color": "#24292f",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
