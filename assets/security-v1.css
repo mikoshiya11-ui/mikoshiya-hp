@@ -167,3 +167,16 @@
  .sec-final-text{padding-top:16px}
  .sec-final-text .sec-final-note{text-align:left}
 }
+/* 4段で守る：短い文は言葉の切れ目（、と <wbr>）だけで折る（「無い」「判定」だけが次の行に落ちない） */
+.sec-layers .sec-checks li{word-break:keep-all}
+/* 1024〜1279px：左メニューの分だけ狭いので、4段を 2 列×2 段、開発プロセスを 3 列×2 段に */
+@media(min-width:1024px) and (max-width:1279px){
+ .sec-layers{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .sec-layers>li:nth-child(3):before{display:none}
+ .sec-layers .sec-checks li{font-size:.92rem}
+ .sec-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .sec-steps li{padding:24px 14px 20px}
+ .sec-steps li:nth-child(3):after{display:none}
+ .sec-steps h3{font-size:1.16rem}
+ .sec-steps p{font-size:.84rem}
+}

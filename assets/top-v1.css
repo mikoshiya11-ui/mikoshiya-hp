@@ -97,3 +97,8 @@
  .tv1-side-foot:before{margin-bottom:8px}
  .tv1-side-foot p{margin-top:6px}
 }
+/* 1024〜1199px：左メニューの分だけ狭いので、フッターのリンク 7 つを 1 段に収める（お問い合わせだけ 2 段目に落ちない） */
+@media(min-width:1024px) and (max-width:1199px){
+ body.top-v1 .footer-top{gap:20px}
+ body.top-v1 .footer-links{gap:0 12px;flex-wrap:nowrap}
+}

@@ -185,3 +185,11 @@
 @media(min-width:1024px) and (max-width:1279px){.sv2-steps li,.sv2-steps li:first-child,.sv2-steps li:last-child{padding-top:10px}}
 @media(max-width:1023px){.sv2-step-img{max-width:240px}}
 @media(max-width:650px){.sv2-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.sv2-steps li,.sv2-steps li:first-child,.sv2-steps li:last-child{padding:10px 10px 16px}.sv2-steps h3{font-size:1.06rem}}
+/* 651〜1149px：札が細いので、絵を上・字を下に置く（見出しの 1 字落ちと、字が絵の顔に重なるのを防ぐ） */
+@media(min-width:651px) and (max-width:1149px){
+ .sv2-card{min-height:0;padding:0 0 18px;align-content:start}
+ .sv2-card-img{position:static;order:-1;grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/9;object-position:72% 40%;-webkit-mask-image:linear-gradient(0deg,transparent 0,#000 22%);mask-image:linear-gradient(0deg,transparent 0,#000 22%)}
+ .sv2-card-title,.sv2-card p{max-width:none;margin-left:20px;margin-right:20px}
+ #service-02 .sv2-card-img{object-position:100% 20%}
+ #service-03 .sv2-card-img{object-position:30% 30%}
+}
