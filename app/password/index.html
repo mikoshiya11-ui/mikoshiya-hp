@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oz5ZPvpM6F7nXvqegAzUBbNJMC10O0xd/yKabrQTq1U=' 'sha256-I615b6bI5lc7byWbQmHD3ZV7BGDpWLAST1QdAJB6uy0='; style-src 'sha256-A3Nq+hY5COZI2nTlpFUlQljSoVU9MjiJmj+Wmw1KpZ4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>パスワード作成｜ミコシヤのアプリ｜株式会社ミコシヤ</title>
+<meta name="description" content="破られにくいパスワードを、その場で作るミコシヤのアプリ。長さ・使う字・覚えやすい形を選べて、強さの目安も分かります。作るのはスマホやパソコンの中だけで、どこにも送らず、残しません。登録なしで使えます。">
+<link rel="canonical" href="https://mikoshiya-dx.com/app/password/">
+<link rel="icon" href="/assets/favicon-v4.ico" sizes="any"><link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13233f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="パスワード">
+<meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="株式会社ミコシヤ"><meta property="og:url" content="https://mikoshiya-dx.com/app/password/">
+<meta property="og:title" content="パスワード作成｜ミコシヤのアプリ｜株式会社ミコシヤ"><meta property="og:description" content="破られにくいパスワードを、その場で作るミコシヤのアプリ。長さ・使う字・覚えやすい形を選べて、強さの目安も分かります。作るのはスマホやパソコンの中だけで、どこにも送らず、残しません。登録なしで使えます。"><meta property="og:image" content="https://mikoshiya-dx.com/app/password/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="パスワード作成｜ミコシヤのアプリ｜株式会社ミコシヤ"><meta name="twitter:description" content="破られにくいパスワードを、その場で作るミコシヤのアプリ。長さ・使う字・覚えやすい形を選べて、強さの目安も分かります。作るのはスマホやパソコンの中だけで、どこにも送らず、残しません。登録なしで使えます。"><meta name="twitter:image" content="https://mikoshiya-dx.com/app/password/ogp.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0b1424);--card:light-dark(#fff,#132038);--ink:light-dark(#13213a,#e9eef6);--mut:light-dark(#4f6078,#a3b4cb);--line:light-dark(#d6deea,#26375b);--navy:#13233f;--gold:#f2b705;--goldk:light-dark(#8a5a00,#f2c94c);--field:light-dark(#f6f8fc,#0e1a2e);--bad:light-dark(#b3261e,#ff8a80);--num:light-dark(#0b57d0,#8ab4ff);--sym:light-dark(#9a4d00,#f2c94c)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+header{background:var(--navy);color:#fff;padding:14px 16px 12px}
+header div{max-width:760px;margin:auto;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
+header img{height:36px;width:auto;display:block}
+h1{margin:0;font-size:26px;font-weight:900;line-height:1.1}
+.ttl{display:flex;align-items:center;gap:10px;margin-top:4px}.appic{width:40px;height:40px;border-radius:10px;flex:none}
+h1 b{color:var(--gold)}
+main{max-width:760px;margin:auto;padding:16px}
+h2{font-size:24px;line-height:1.1;margin:6px 0 4px}
+h3{font-size:17px;margin:0 0 10px}
+.lead{margin:0 0 14px;color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{appearance:none;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{appearance:none;font:inherit;text-align:left;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:64px;cursor:pointer;display:grid;gap:2px}
+.seg button b{font-size:16px}
+.seg button span{font-size:12.5px;color:var(--mut);line-height:1.4}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.seg button[aria-pressed=true] span{color:#c3cfe0}
+.fl{font-size:14px;color:var(--mut);margin:16px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.fl output{font-size:18px;font-weight:900;color:var(--ink)}
+.len{display:flex;align-items:center;gap:8px}
+.len input{flex:1;height:44px;margin:0;accent-color:var(--navy)}
+.len .btn{width:48px;font-size:20px;padding:0}
+.chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:48px;margin-top:6px}
+.chk input{width:24px;height:24px;margin:0;accent-color:var(--navy);flex:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.btn{appearance:none;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
+.pri{background:var(--navy);color:#fff;border-color:light-dark(var(--navy),#9fb3d6)}
+.go{background:var(--gold);color:#13233f;border-color:var(--gold)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.msg{font-size:14px;margin:8px 0 0;color:var(--bad);font-weight:700}
+.pw{font:700 26px/1.35 ui-monospace,"Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;letter-spacing:.04em;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:16px 14px;min-height:72px;display:block;overflow-wrap:anywhere;word-break:break-all;-webkit-user-select:all;user-select:all;cursor:text}
+.pw.easy{word-break:normal}
+.pw .n{color:var(--num)}.pw .s{color:var(--sym)}
+.pw.hid{letter-spacing:.12em;color:var(--mut);-webkit-user-select:none;user-select:none}
+.meter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 6px}
+.meter i{height:8px;border-radius:4px;background:var(--line)}
+.lv1{--lc:var(--bad)}.lv2{--lc:light-dark(#b45309,#fbbf24)}.lv3,.lv4,.lv5{--lc:light-dark(#1f7a4d,#5ad19a)}
+.meter.lv1 i:nth-child(-n+1),.meter.lv2 i:nth-child(-n+2),.meter.lv3 i:nth-child(-n+3),.meter.lv4 i:nth-child(-n+4),.meter.lv5 i{background:var(--lc)}
+.lv b{color:var(--lc)}.nw{white-space:nowrap}
+.mono{font-family:ui-monospace,"Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;font-weight:700;letter-spacing:.06em}
+.lv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.lv b{font-size:20px}
+.lv span{font-size:14px;color:var(--mut)}
+.time{font-size:13px;color:var(--mut);margin:4px 0 0}
+.has{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:13px}
+.has li{border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mut)}
+.has li.on{color:var(--ink);border-color:currentColor}
+.acts{display:grid;grid-template-columns:2fr 2fr 1fr;gap:8px;margin-top:14px}
+.acts .btn{min-height:56px;font-size:16px;white-space:normal;line-height:1.3}
+.tips{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
+.foot{font-size:13px;color:var(--mut);text-align:center;margin:18px 0 6px}
+.home{display:grid;gap:8px;margin-top:14px}#instNote{margin:0}
+.hpnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
+.hpnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border:1.5px solid light-dark(#13233f,#9fb3d6);border-radius:10px;background:var(--card);color:light-dark(#13233f,#e9eef6);font-weight:700;font-size:14px;line-height:1.3;text-align:center;text-decoration:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.25);z-index:9;max-width:90vw}
+@media(max-width:420px){.pw{font-size:22px}.acts{grid-template-columns:1fr 1fr}.acts #hide{grid-column:1/-1;min-height:44px;font-size:14px}}
+</style>
+</head>
+<body>
+<header><div><a href="/" aria-label="株式会社ミコシヤ ホームページへ"><img src="logo.webp" alt="株式会社ミコシヤ" width="196" height="36"></a><div class="ttl"><img class="appic" src="icon-head.webp" alt="" width="40" height="40"><h1>パスワード<b>作成</b></h1></div></div></header>
+
+<main>
+<h2>強いパスワードを作る</h2>
+<p class="lead">開くと、その場で破られにくいパスワードができます。作るのはこの画面の中だけで、どこにも送らず、どこにも残しません。</p>
+
+<div class="card" aria-labelledby="h-made">
+<h3 id="h-made">できたパスワード</h3>
+<div class="pw notranslate" id="pw" translate="no" aria-live="polite"></div>
+<div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="lv" id="lv" aria-live="polite"><b id="lvName"></b><span id="lvSay"></span></div>
+<p class="time" id="time"></p>
+<ul class="has" id="has" aria-label="このパスワードの中身"></ul>
+<div class="acts">
+<button class="btn go" id="copy">コピーする</button>
+<button class="btn pri" id="again">もう一度作る</button>
+<button class="btn" id="hide" aria-pressed="false">隠す</button>
+</div>
+</div>
+
+<div class="card">
+<h3>作り方を選ぶ</h3>
+<div class="seg" id="mode" role="group" aria-label="作り方">
+<button data-v="rand"><b>ばらばらの字</b><span>いちばん強い。ブラウザやスマホに覚えさせる時に</span></button>
+<button data-v="easy"><b>覚えやすい形</b><span>読める かたまりを区切りでつなぐ。手で打つ時に</span></button>
+</div>
+
+<div id="randBox">
+<div class="fl"><span id="lenLab">長さ</span><output id="lenOut" for="len"></output></div>
+<div class="len"><button class="btn" id="lenDn" aria-label="1 文字短く">－</button><input type="range" id="len" min="12" max="32" step="1" aria-labelledby="lenLab"><button class="btn" id="lenUp" aria-label="1 文字長く">＋</button></div>
+<div class="fl"><span>使う字</span></div>
+<div class="chips" id="kinds" role="group" aria-label="使う字">
+<button data-v="U">大文字 A-Z</button><button data-v="L">小文字 a-z</button><button data-v="D">数字 0-9</button><button data-v="S">記号 !#$%</button>
+</div>
+<p class="msg" id="kindMsg" hidden>使う字は、少なくとも 1 つ選んでください。</p>
+<label class="chk"><input type="checkbox" id="amb"><span>見間違えやすい字（<span class="mono nw">I l 1 O o 0</span>）を使わない</span></label>
+<p class="note">記号は <span class="mono">! # $ % &amp; * + - = ? @ _</span> の 12 種類です。選んだ字は、どれも必ず 1 つ以上入ります。</p>
+</div>
+
+<div id="easyBox" hidden>
+<div class="fl"><span id="grpLab">かたまりの数</span><output id="grpOut" for="grp"></output></div>
+<div class="len"><button class="btn" id="grpDn" aria-label="かたまりを 1 つ減らす">－</button><input type="range" id="grp" min="3" max="7" step="1" aria-labelledby="grpLab"><button class="btn" id="grpUp" aria-label="かたまりを 1 つ増やす">＋</button></div>
+<div class="fl"><span>区切りの字</span></div>
+<div class="chips" id="seps" role="group" aria-label="区切りの字">
+<button data-v="-">ハイフン -</button><button data-v=".">ピリオド .</button><button data-v="_">下線 _</button>
+</div>
+<p class="note">ローマ字のように読める 4 文字のかたまり（頭は大文字）を区切りでつなぎ、最後に数字を 2 つ付けます。大文字・小文字・数字・記号が全部入ります。</p>
+</div>
+</div>
+
+<div class="card">
+<h3>パスワードを守るコツ</h3>
+<ul class="tips">
+<li>同じパスワードを、ほかのサービスで使い回さない。</li>
+<li>名前・誕生日・会社名・電話番号・「1234」のような並びは使わない。</li>
+<li>覚えきれない時は、スマホやブラウザのパスワードを保存する機能に任せる。</li>
+<li>人に教えない。メールやチャットに書かない。</li>
+</ul>
+</div>
+
+<div class="card home"><b>ホーム画面に置くと、アプリのように使えます</b>
+<button class="btn go" id="inst" hidden>ホーム画面に置く</button>
+<p class="note" id="instNote">iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div>
+<div role="navigation" class="hpnav" aria-label="株式会社ミコシヤのホームページ"><a href="/">ミコシヤの HP を見る</a><a href="/apps.html">ほかのアプリ・ゲーム</a></div>
+<p class="foot">パスワードはこの画面の中で作り、どこにも送らず、どこにも残しません。<br>画面を閉じると消えます。使う前に、コピーして貼り付けてください。<br>© 2026 株式会社ミコシヤ</p>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const SET={U:'ABCDEFGHIJKLMNOPQRSTUVWXYZ',L:'abcdefghijklmnopqrstuvwxyz',D:'0123456789',S:'!#$%&*+-=?@_'};
+const AMB='Il1O0o';
+const NAME={U:'大文字',L:'小文字',D:'数字',S:'記号'};
+const SYL=(()=>{const a=[];for(const c of 'kstnhmrgzdbp')for(const v of 'aiueo')a.push(c+v);return a.concat(['ya','yu','yo','wa'])})(); // 64 通り＝1 つで 6 ビット
+const EDIG='23456789';
+const S={mode:'rand',len:16,kinds:{U:true,L:true,D:true,S:true},amb:true,grp:5,sep:'-',hide:false};
+let pw='',bits=0;
+
+// 偏りのない乱数（0〜n-1）。crypto.getRandomValues だけを使う
+function rnd(n){const lim=Math.floor(0x100000000/n)*n,a=new Uint32Array(1);do{crypto.getRandomValues(a)}while(a[0]>=lim);return a[0]%n}
+function pick(s){return s[rnd(s.length)]}
+function classes(){return Object.keys(SET).filter(k=>S.kinds[k]).map(k=>S.amb?[...SET[k]].filter(c=>!AMB.includes(c)).join(''):SET[k])}
+
+function makeRand(){
+  const cl=classes(),pool=cl.join('');
+  let s;
+  do{s='';for(let i=0;i<S.len;i++)s+=pick(pool)}while(!cl.every(c=>[...s].some(ch=>c.includes(ch))));
+  // 強さ：選んだ字が全部入る並びの数（包除原理）を数える
+  let p=0;const k=cl.length;
+  for(let m=0;m<1<<k;m++){let miss=0,b=0;for(let j=0;j<k;j++)if(m>>j&1){miss+=cl[j].length;b++}p+=(b%2?-1:1)*Math.pow((pool.length-miss)/pool.length,S.len)}
+  bits=S.len*Math.log2(pool.length)+Math.log2(p);
+  return s;
+}
+function makeEasy(){
+  const g=[];
+  for(let i=0;i<S.grp;i++){const w=pick(SYL)+pick(SYL);g.push(w[0].toUpperCase()+w.slice(1))}
+  bits=S.grp*2*Math.log2(SYL.length)+2*Math.log2(EDIG.length);
+  return g.join(S.sep)+S.sep+pick(EDIG)+pick(EDIG);
+}
+
+// 強さの目安：1 秒に 100 億回 試す機械で、当たるまでの平均の時間
+const LV=[[90,'ほぼ破られない','長さも字の種類も十分です。',5],[80,'とても強い','ふだん使うには十分です。',4],[65,'強い','長くすると、もっと強くなります。',3],[50,'少し弱い','長さを増やしてください。',2],[0,'弱い','すぐに破られるおそれがあります。長さや字の種類を増やしてください。',1]];
+function span(sec){
+  const Y=31557600;
+  if(sec<1)return '1 秒もかかりません';
+  if(sec<60)return `約 ${Math.round(sec)} 秒`;
+  if(sec<3600)return `約 ${Math.round(sec/60)} 分`;
+  if(sec<86400)return `約 ${Math.round(sec/3600)} 時間`;
+  if(sec<Y)return `約 ${Math.round(sec/86400)} 日`;
+  const y=sec/Y;
+  if(y<1e4)return `約 ${Math.round(y).toLocaleString('ja-JP')} 年`;
+  if(y<1e8)return `約 ${Math.round(y/1e4).toLocaleString('ja-JP')} 万年`;
+  if(y<1e12)return `約 ${Math.round(y/1e8).toLocaleString('ja-JP')} 億年`;
+  return '1 兆年より長い';
+}
+
+function show(){
+  const el=$('#pw');el.textContent='';
+  if(S.hide){el.classList.add('hid');el.textContent='●'.repeat(pw.length);el.setAttribute('aria-label','隠しています');}
+  else{
+    el.classList.remove('hid');el.removeAttribute('aria-label');
+    const easy=S.mode==='easy';el.classList.toggle('easy',easy);
+    for(const ch of pw){if(/[0-9]/.test(ch)||SET.S.includes(ch)){const sp=document.createElement('span');sp.className=/[0-9]/.test(ch)?'n':'s';sp.textContent=ch;el.append(sp);if(easy&&ch===S.sep)el.append(document.createElement('wbr'))}else el.append(ch)}
+  }
+  const lv=LV.find(l=>bits>=l[0]);
+  $('#meter').className='meter lv'+lv[3];$('#lv').className='lv lv'+lv[3];
+  $('#lvName').textContent='強さの目安：'+lv[1];
+  $('#lvSay').textContent=lv[2];
+  const tm=$('#time');tm.textContent='1 秒に 100 億回 試せる機械でも、当たるまで ';
+  const nw=document.createElement('span');nw.className='nw';nw.textContent=span(Math.pow(2,bits-1)/1e10)+'（目安）';tm.append(nw);
+  const has=$('#has');has.textContent='';
+  const li=t=>{const x=document.createElement('li');x.textContent=t;has.append(x);return x};
+  li(pw.length+' 文字').classList.add('on');
+  for(const k of Object.keys(SET)){const on=[...pw].some(c=>SET[k].includes(c));const x=li((on?'✓ ':'')+NAME[k]);if(on)x.classList.add('on')}
+}
+function make(){pw=S.mode==='rand'?makeRand():makeEasy();show()}
+
+function sync(){
+  document.querySelectorAll('#mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.mode));
+  $('#randBox').hidden=S.mode!=='rand';$('#easyBox').hidden=S.mode!=='easy';
+  $('#len').value=S.len;$('#lenOut').textContent=S.len+' 文字';
+  $('#grp').value=S.grp;$('#grpOut').textContent=S.grp+' つ';
+  document.querySelectorAll('#kinds button').forEach(b=>b.setAttribute('aria-pressed',!!S.kinds[b.dataset.v]));
+  document.querySelectorAll('#seps button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.sep));
+  $('#amb').checked=S.amb;
+  $('#hide').setAttribute('aria-pressed',S.hide);$('#hide').textContent=S.hide?'見せる':'隠す';
+}
+function set(f){f();sync();make()}
+const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+
+$('#mode').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(()=>S.mode=b.dataset.v)});
+$('#len').addEventListener('input',e=>set(()=>S.len=+e.target.value));
+$('#lenDn').addEventListener('click',()=>set(()=>S.len=clamp(S.len-1,12,32)));
+$('#lenUp').addEventListener('click',()=>set(()=>S.len=clamp(S.len+1,12,32)));
+$('#grp').addEventListener('input',e=>set(()=>S.grp=+e.target.value));
+$('#grpDn').addEventListener('click',()=>set(()=>S.grp=clamp(S.grp-1,3,7)));
+$('#grpUp').addEventListener('click',()=>set(()=>S.grp=clamp(S.grp+1,3,7)));
+$('#kinds').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.v;
+  const left=Object.keys(S.kinds).filter(x=>S.kinds[x]).length;
+  if(S.kinds[k]&&left===1){$('#kindMsg').hidden=false;return}
+  $('#kindMsg').hidden=true;set(()=>S.kinds[k]=!S.kinds[k])});
+$('#amb').addEventListener('change',e=>set(()=>S.amb=e.target.checked));
+$('#seps').addEventListener('click',e=>{const b=e.target.closest('button');if(b)set(()=>S.sep=b.dataset.v)});
+$('#again').addEventListener('click',make);
+$('#hide').addEventListener('click',()=>{S.hide=!S.hide;sync();show()});
+
+let tt=0;
+function toast(t){const x=$('#toast');x.textContent=t;x.hidden=false;clearTimeout(tt);tt=setTimeout(()=>x.hidden=true,2200)}
+$('#copy').addEventListener('click',async()=>{
+  try{await navigator.clipboard.writeText(pw);toast('コピーしました。使う所に貼り付けてください')}
+  catch(e){ // https でない所など：選んだ状態にして、端末のコピーを使う
+    const ta=document.createElement('textarea');ta.value=pw;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.append(ta);ta.select();
+    let ok=false;try{ok=document.execCommand('copy')}catch(_){}
+    ta.remove();toast(ok?'コピーしました。使う所に貼り付けてください':'コピーできませんでした。パスワードを長押しして、コピーしてください')}
+});
+
+sync();make();
+</script>
+<script>
+let bip=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;document.getElementById('inst').hidden=false});
+document.getElementById('inst').addEventListener('click',async()=>{if(!bip)return;bip.prompt();try{await bip.userChoice}catch(e){}bip=null;document.getElementById('inst').hidden=true});
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
