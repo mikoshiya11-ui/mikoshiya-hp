@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oz5ZPvpM6F7nXvqegAzUBbNJMC10O0xd/yKabrQTq1U=' 'sha256-I615b6bI5lc7byWbQmHD3ZV7BGDpWLAST1QdAJB6uy0='; style-src 'sha256-BXJsJXwRAIQwCYEZrhZ7warEK+VXAB1EOWr7fZAVyx4='; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-igWteKWFeCdTKQFICjZN9BJTMU6SZQtSJCOEBIReIZM=' 'sha256-I615b6bI5lc7byWbQmHD3ZV7BGDpWLAST1QdAJB6uy0='; style-src 'sha256-FVoapt2ZlgztI009FAkaSa2EgZznmmQjdgOMgw4bZig='; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>パスワード作成｜ミコシヤのアプリ｜株式会社ミコシヤ</title>
@@ -17,7 +17,7 @@
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0b1424);--card:light-dark(#fff,#132038);--ink:light-dark(#13213a,#e9eef6);--mut:light-dark(#3a475b,#c3cfdf);--line:light-dark(#d6deea,#26375b);--navy:#13233f;--gold:#f2b705;--goldk:light-dark(#8a5a00,#f2c94c);--field:light-dark(#f6f8fc,#0e1a2e);--bad:light-dark(#b3261e,#ff8a80);--num:light-dark(#0b57d0,#8ab4ff);--sym:light-dark(#9a4d00,#f2c94c);--sel:light-dark(#e7f0ff,#1b3157);--selk:light-dark(#1f5fbf,#8ab4ff)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;letter-spacing:.01em;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;letter-spacing:.01em;word-break:keep-all;overflow-wrap:anywhere;line-break:strict;overflow-x:clip}
 header{background:var(--navy);color:#fff;padding:14px 16px 12px}
 header div{max-width:760px;margin:auto;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 header img{height:36px;width:auto;display:block}
@@ -84,6 +84,8 @@ h3{font-size:17px;margin:0 0 10px}
 .hpnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border:1.5px solid light-dark(#13233f,#9fb3d6);border-radius:10px;background:var(--card);color:light-dark(#13233f,#e9eef6);font-weight:700;font-size:14px;line-height:1.3;text-align:center;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.25);z-index:9;max-width:90vw}
 @media(max-width:420px){.pw{font-size:22px}.acts{grid-template-columns:1fr 1fr}.acts #hide{grid-column:1/-1;min-height:44px;font-size:14px}}
+@media(max-width:440px){.seg{grid-template-columns:1fr}.seg button{min-height:0}}
+@media(max-width:340px){.acts .btn{font-size:15px;padding-left:6px;padding-right:6px}}
 
 .pw .n{color:var(--num)}.pw .s{color:var(--sym)}
 .len input{accent-color:var(--selk)}.chk input{accent-color:var(--selk)}
@@ -104,8 +106,8 @@ header{background:var(--hd);color:var(--hdink)}
 <header><div><a href="/" aria-label="株式会社ミコシヤ ホームページへ"><img src="logo.webp" alt="株式会社ミコシヤ" width="196" height="36"></a><div class="ttl"><img class="appic" src="icon-head.webp" alt="" width="40" height="40"><h1>パスワード<b>作成</b></h1></div></div></header>
 
 <main>
-<h2>強いパスワードを作る</h2>
-<p class="lead">その場で、破られにくいパスワードを作ります。どこにも送らず、残しません。</p>
+<h2>強い<wbr>パスワードを作る</h2>
+<p class="lead">その場で、破られにくい<wbr>パスワードを<wbr>作ります。どこにも<wbr>送らず、残しません。</p>
 
 <div class="card" aria-labelledby="h-made">
 <h3 id="h-made">できたパスワード</h3>
@@ -124,8 +126,8 @@ header{background:var(--hd);color:var(--hdink)}
 <div class="card">
 <h3>作り方を選ぶ</h3>
 <div class="seg" id="mode" role="group" aria-label="作り方">
-<button data-v="rand"><b>ばらばらの字</b><span>いちばん強い。ブラウザやスマホに覚えさせる時に</span></button>
-<button data-v="easy"><b>覚えやすい形</b><span>読める かたまりを区切りでつなぐ。手で打つ時に</span></button>
+<button data-v="rand"><b>ばらばらの字</b><span>いちばん強い。ブラウザや<wbr>スマホに<wbr>覚えさせる時に</span></button>
+<button data-v="easy"><b>覚えやすい形</b><span>読める かたまりを<wbr>区切りで<wbr>つなぐ。手で打つ時に</span></button>
 </div>
 
 <div id="randBox">
@@ -135,9 +137,9 @@ header{background:var(--hd);color:var(--hdink)}
 <div class="chips" id="kinds" role="group" aria-label="使う字">
 <button data-v="U">大文字 A-Z</button><button data-v="L">小文字 a-z</button><button data-v="D">数字 0-9</button><button data-v="S">記号 !#$%</button>
 </div>
-<p class="msg" id="kindMsg" hidden>使う字は、少なくとも 1 つ選んでください。</p>
-<label class="chk"><input type="checkbox" id="amb"><span>見間違えやすい字（<span class="mono nw">I l 1 O o 0</span>）を使わない</span></label>
-<p class="note">記号は <span class="mono">! # $ % &amp; * + - = ? @ _</span> の 12 種類です。選んだ字は、どれも必ず 1 つ以上入ります。</p>
+<p class="msg" id="kindMsg" hidden>使う字は、少なくとも&nbsp;1&nbsp;つ<wbr>選んでください。</p>
+<label class="chk"><input type="checkbox" id="amb"><span>見間違え<wbr>やすい字<wbr>（<span class="mono nw">I l 1 O o 0</span>）<wbr>を使わない</span></label>
+<p class="note">記号は <span class="mono">! # $ % &amp; * + - = ? @ _</span> の&nbsp;12&nbsp;種類です。選んだ字は、どれも<wbr>必ず&nbsp;1&nbsp;つ以上<wbr>入ります。</p>
 </div>
 
 <div id="easyBox" hidden>
@@ -147,25 +149,25 @@ header{background:var(--hd);color:var(--hdink)}
 <div class="chips" id="seps" role="group" aria-label="区切りの字">
 <button data-v="-">ハイフン -</button><button data-v=".">ピリオド .</button><button data-v="_">下線 _</button>
 </div>
-<p class="note">ローマ字のように読める 4 文字のかたまり（頭は大文字）を区切りでつなぎ、最後に数字を 2 つ付けます。大文字・小文字・数字・記号が全部入ります。</p>
+<p class="note">ローマ字のように<wbr>読める&nbsp;4&nbsp;文字の<wbr>かたまり<wbr>（頭は大文字）を<wbr>区切りで<wbr>つなぎ、最後に<wbr>数字を&nbsp;2&nbsp;つ付けます。大文字・<wbr>小文字・<wbr>数字・<wbr>記号が<wbr>全部入ります。</p>
 </div>
 </div>
 
 <div class="card">
 <h3>パスワードを守るコツ</h3>
 <ul class="tips">
-<li>同じパスワードを、ほかのサービスで使い回さない。</li>
-<li>名前・誕生日・会社名・電話番号・「1234」のような並びは使わない。</li>
-<li>覚えきれない時は、スマホやブラウザのパスワードを保存する機能に任せる。</li>
-<li>人に教えない。メールやチャットに書かない。</li>
+<li>同じ<wbr>パスワードを、ほかの<wbr>サービスで<wbr>使い回さない。</li>
+<li>名前・<wbr>誕生日・<wbr>会社名・<wbr>電話番号・<wbr>「1234」<wbr>のような<wbr>並びは使わない。</li>
+<li>覚えきれない時は、スマホや<wbr>ブラウザの<wbr>パスワードを<wbr>保存する<wbr>機能に任せる。</li>
+<li>人に教えない。メールや<wbr>チャットに書かない。</li>
 </ul>
 </div>
 
-<div class="card home"><b>ホーム画面に置くと、アプリのように使えます</b>
+<div class="card home"><b>ホーム画面に<wbr>置くと、アプリのように<wbr>使えます</b>
 <button class="btn pri" id="inst" hidden>ホーム画面に置く</button>
-<p class="note" id="instNote">iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div>
-<div role="navigation" class="hpnav" aria-label="株式会社ミコシヤのホームページ"><a href="/">ミコシヤの HP を見る</a><a href="/apps.html">ほかのアプリ・ゲーム</a></div>
-<p class="foot">パスワードはこの画面の中で作り、どこにも送らず、どこにも残しません。<br>画面を閉じると消えます。使う前に、コピーして貼り付けてください。<br>© 2026 株式会社ミコシヤ</p>
+<p class="note" id="instNote">iPhone：Safari の<wbr>共有ボタン&nbsp;→<wbr>「ホーム画面に追加」。Android：Chrome の<wbr>メニュー（︙）&#8288;→<wbr>「ホーム画面に追加」。一度<wbr>開いておけば、電波の<wbr>弱い所でも<wbr>使えます。</p></div>
+<div role="navigation" class="hpnav" aria-label="株式会社ミコシヤのホームページ"><a href="/">ミコシヤの HP&nbsp;を見る</a><a href="/apps.html">ほかの<wbr>アプリ・&#8288;ゲーム</a></div>
+<p class="foot">パスワードは<wbr>この画面の<wbr>中で作り、どこにも<wbr>送らず、どこにも<wbr>残しません。<br>画面を閉じると<wbr>消えます。使う前に、コピーして<wbr>貼り付けてください。<br>© 2026 株式会社ミコシヤ</p>
 </main>
 
 <div class="toast" id="toast" role="status" hidden></div>
@@ -204,7 +206,7 @@ function makeEasy(){
 }
 
 // 強さの目安：1 秒に 100 億回 試す機械で、当たるまでの平均の時間
-const LV=[[90,'ほぼ破られない','長さも字の種類も十分です。',5],[80,'とても強い','ふだん使うには十分です。',4],[65,'強い','長くすると、もっと強くなります。',3],[50,'少し弱い','長さを増やしてください。',2],[0,'弱い','すぐに破られるおそれがあります。長さや字の種類を増やしてください。',1]];
+const LV=[[90,'ほぼ破られない','長さも\u200b字の種類も\u200b十分です。',5],[80,'とても強い','ふだん\u200b使うには\u200b十分です。',4],[65,'強い','長くすると、もっと\u200b強くなります。',3],[50,'少し弱い','長さを\u200b増やしてください。',2],[0,'弱い','すぐに\u200b破られる\u200bおそれがあります。長さや\u200b字の種類を\u200b増やしてください。',1]];
 function span(sec){
   const Y=31557600;
   if(sec<1)return '1 秒もかかりません';
@@ -229,9 +231,9 @@ function show(){
   }
   const lv=LV.find(l=>bits>=l[0]);
   $('#meter').className='meter lv'+lv[3];$('#lv').className='lv lv'+lv[3];
-  $('#lvName').textContent='強さの目安：'+lv[1];
+  $('#lvName').textContent='強さの目安：\u200b'+lv[1];
   $('#lvSay').textContent=lv[2];
-  const tm=$('#time');tm.textContent='1 秒に 100 億回 試せる機械でも、当たるまで ';
+  const tm=$('#time');tm.textContent='1\u00a0秒に\u00a0100\u00a0億回 試せる機械でも、当たるまで ';
   const nw=document.createElement('span');nw.className='nw';nw.textContent=span(Math.pow(2,bits-1)/1e10)+'（目安）';tm.append(nw);
   const has=$('#has');has.textContent='';
   const li=t=>{const x=document.createElement('li');x.textContent=t;has.append(x);return x};
