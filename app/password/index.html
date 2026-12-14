@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oz5ZPvpM6F7nXvqegAzUBbNJMC10O0xd/yKabrQTq1U=' 'sha256-I615b6bI5lc7byWbQmHD3ZV7BGDpWLAST1QdAJB6uy0='; style-src 'sha256-A3Nq+hY5COZI2nTlpFUlQljSoVU9MjiJmj+Wmw1KpZ4=' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Oz5ZPvpM6F7nXvqegAzUBbNJMC10O0xd/yKabrQTq1U=' 'sha256-I615b6bI5lc7byWbQmHD3ZV7BGDpWLAST1QdAJB6uy0='; style-src 'sha256-BXJsJXwRAIQwCYEZrhZ7warEK+VXAB1EOWr7fZAVyx4='; img-src 'self'; manifest-src 'self'; worker-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>パスワード作成｜ミコシヤのアプリ｜株式会社ミコシヤ</title>
@@ -10,16 +10,14 @@
 <link rel="canonical" href="https://mikoshiya-dx.com/app/password/">
 <link rel="icon" href="/assets/favicon-v4.ico" sizes="any"><link rel="icon" href="icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#13233f"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="パスワード">
+<meta name="theme-color" content="#12998a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="パスワード">
 <meta property="og:type" content="website"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="株式会社ミコシヤ"><meta property="og:url" content="https://mikoshiya-dx.com/app/password/">
 <meta property="og:title" content="パスワード作成｜ミコシヤのアプリ｜株式会社ミコシヤ"><meta property="og:description" content="破られにくいパスワードを、その場で作るミコシヤのアプリ。長さ・使う字・覚えやすい形を選べて、強さの目安も分かります。作るのはスマホやパソコンの中だけで、どこにも送らず、残しません。登録なしで使えます。"><meta property="og:image" content="https://mikoshiya-dx.com/app/password/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="パスワード作成｜ミコシヤのアプリ｜株式会社ミコシヤ"><meta name="twitter:description" content="破られにくいパスワードを、その場で作るミコシヤのアプリ。長さ・使う字・覚えやすい形を選べて、強さの目安も分かります。作るのはスマホやパソコンの中だけで、どこにも送らず、残しません。登録なしで使えます。"><meta name="twitter:image" content="https://mikoshiya-dx.com/app/password/ogp.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0b1424);--card:light-dark(#fff,#132038);--ink:light-dark(#13213a,#e9eef6);--mut:light-dark(#4f6078,#a3b4cb);--line:light-dark(#d6deea,#26375b);--navy:#13233f;--gold:#f2b705;--goldk:light-dark(#8a5a00,#f2c94c);--field:light-dark(#f6f8fc,#0e1a2e);--bad:light-dark(#b3261e,#ff8a80);--num:light-dark(#0b57d0,#8ab4ff);--sym:light-dark(#9a4d00,#f2c94c)}
+:root{color-scheme:light dark;--bg:light-dark(#eef2f8,#0b1424);--card:light-dark(#fff,#132038);--ink:light-dark(#13213a,#e9eef6);--mut:light-dark(#3a475b,#c3cfdf);--line:light-dark(#d6deea,#26375b);--navy:#13233f;--gold:#f2b705;--goldk:light-dark(#8a5a00,#f2c94c);--field:light-dark(#f6f8fc,#0e1a2e);--bad:light-dark(#b3261e,#ff8a80);--num:light-dark(#0b57d0,#8ab4ff);--sym:light-dark(#9a4d00,#f2c94c);--sel:light-dark(#e7f0ff,#1b3157);--selk:light-dark(#1f5fbf,#8ab4ff)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;letter-spacing:.01em;overflow-x:clip}
 header{background:var(--navy);color:#fff;padding:14px 16px 12px}
 header div{max-width:760px;margin:auto;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}
 header img{height:36px;width:auto;display:block}
@@ -29,57 +27,77 @@ h1 b{color:var(--gold)}
 main{max-width:760px;margin:auto;padding:16px}
 h2{font-size:24px;line-height:1.1;margin:6px 0 4px}
 h3{font-size:17px;margin:0 0 10px}
-.lead{margin:0 0 14px;color:var(--mut);font-size:14px}
+.lead{margin:0 0 14px;color:var(--mut);font-size:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button{appearance:none;font:inherit;font-size:15px;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:44px;cursor:pointer}
-.chips button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.chips button{appearance:none;font:inherit;font-size:15px;font-weight:500;border:1.5px solid var(--line);background:var(--card);color:var(--mut);border-radius:999px;padding:8px 14px 8px 10px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chips button::before,.seg button::before{content:"";flex:none;width:20px;height:20px;border:2px solid light-dark(#9aa8bc,#5d7090);border-radius:50%;box-sizing:border-box;display:grid;place-items:center;font-size:13px;font-weight:900;line-height:1;color:#fff}
+.chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--sel);color:var(--ink);border-color:var(--selk);font-weight:700}
+.chips button[aria-pressed=true]::before,.seg button[aria-pressed=true]::before{content:"✓";background:var(--selk);border-color:var(--selk);color:light-dark(#fff,#0b1424)}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.seg button{appearance:none;font:inherit;text-align:left;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:64px;cursor:pointer;display:grid;gap:2px}
+.seg button{appearance:none;font:inherit;text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 12px;min-height:64px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;column-gap:10px;row-gap:2px;align-items:start}
+.seg button::before{grid-row:1/3;margin-top:3px}
 .seg button b{font-size:16px}
-.seg button span{font-size:12.5px;color:var(--mut);line-height:1.4}
-.seg button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
-.seg button[aria-pressed=true] span{color:#c3cfe0}
-.fl{font-size:14px;color:var(--mut);margin:16px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.seg button span{font-size:13.5px;font-weight:400;color:var(--mut);line-height:1.45}
+.seg button[aria-pressed=true]{border-width:2px;padding:9.5px 11.5px}
+.fl{font-size:15px;font-weight:700;color:var(--ink);margin:16px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .fl output{font-size:18px;font-weight:900;color:var(--ink)}
 .len{display:flex;align-items:center;gap:8px}
-.len input{flex:1;height:44px;margin:0;accent-color:var(--navy)}
+.len input{flex:1;height:44px;margin:0;accent-color:light-dark(var(--navy),#8ab4ff)}
 .len .btn{width:48px;font-size:20px;padding:0}
 .chk{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--ink);min-height:48px;margin-top:6px}
-.chk input{width:24px;height:24px;margin:0;accent-color:var(--navy);flex:none}
+.chk input{width:24px;height:24px;margin:0;accent-color:light-dark(var(--selk),#8ab4ff);flex:none}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn,.chips button,.seg button{transition:transform .08s,filter .12s,border-color .12s}
+.btn:hover,.chips button:hover,.seg button:hover{filter:brightness(.97);border-color:var(--selk);transform:translateY(-1px)}
+.btn:active,.chips button:active,.seg button:active{transform:translateY(1px)}
 [hidden]{display:none!important}
 .btn{appearance:none;font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--field);color:var(--ink);border-radius:10px;padding:8px 12px;min-height:44px;cursor:pointer;white-space:nowrap}
-.pri{background:var(--navy);color:#fff;border-color:light-dark(var(--navy),#9fb3d6)}
+.pri{background:var(--card);color:light-dark(var(--navy),#e9eef6);border:2px solid light-dark(var(--navy),#9fb3d6)}
 .go{background:var(--gold);color:#13233f;border-color:var(--gold)}
-.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0;line-height:1.6}
 .msg{font-size:14px;margin:8px 0 0;color:var(--bad);font-weight:700}
-.pw{font:700 26px/1.35 ui-monospace,"Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;letter-spacing:.04em;background:var(--field);border:1px solid var(--line);border-radius:12px;padding:16px 14px;min-height:72px;display:block;overflow-wrap:anywhere;word-break:break-all;-webkit-user-select:all;user-select:all;cursor:text}
+.pw{font:700 26px/1.35 ui-monospace,"Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;letter-spacing:.04em;background:light-dark(#fff,var(--field));border:1px solid light-dark(#c1cbd7,var(--line));border-radius:12px;padding:16px 14px;min-height:72px;display:block;overflow-wrap:anywhere;word-break:break-all;-webkit-user-select:all;user-select:all;cursor:text}
 .pw.easy{word-break:normal}
 .pw .n{color:var(--num)}.pw .s{color:var(--sym)}
 .pw.hid{letter-spacing:.12em;color:var(--mut);-webkit-user-select:none;user-select:none}
 .meter{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:14px 0 6px}
 .meter i{height:8px;border-radius:4px;background:var(--line)}
-.lv1{--lc:var(--bad)}.lv2{--lc:light-dark(#b45309,#fbbf24)}.lv3,.lv4,.lv5{--lc:light-dark(#1f7a4d,#5ad19a)}
+.lv1{--lc:var(--bad)}.lv2{--lc:light-dark(#8a6a00,#f5d04a)}
+.meter.lv2 i:nth-child(-n+2){background:light-dark(#e2b500,#f5d04a)}.lv3,.lv4,.lv5{--lc:light-dark(#1f7a4d,#5ad19a)}
 .meter.lv1 i:nth-child(-n+1),.meter.lv2 i:nth-child(-n+2),.meter.lv3 i:nth-child(-n+3),.meter.lv4 i:nth-child(-n+4),.meter.lv5 i{background:var(--lc)}
 .lv b{color:var(--lc)}.nw{white-space:nowrap}
 .mono{font-family:ui-monospace,"Cascadia Mono",Consolas,"Roboto Mono",Menlo,monospace;font-weight:700;letter-spacing:.06em}
 .lv{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
 .lv b{font-size:20px}
-.lv span{font-size:14px;color:var(--mut)}
-.time{font-size:13px;color:var(--mut);margin:4px 0 0}
+.lv span{font-size:15px;color:var(--mut)}
+.time{font-size:14px;color:var(--mut);margin:4px 0 0}
 .has{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:13px}
-.has li{border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--mut)}
+.has li{border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:light-dark(#6b7890,#8d9db5)}
 .has li.on{color:var(--ink);border-color:currentColor}
 .acts{display:grid;grid-template-columns:2fr 2fr 1fr;gap:8px;margin-top:14px}
 .acts .btn{min-height:56px;font-size:16px;white-space:normal;line-height:1.3}
 .tips{margin:0;padding-left:1.2em;display:grid;gap:6px;font-size:15px}
-.foot{font-size:13px;color:var(--mut);text-align:center;margin:18px 0 6px}
+.foot{font-size:14px;color:var(--mut);text-align:center;margin:18px 0 6px}
 .home{display:grid;gap:8px;margin-top:14px}#instNote{margin:0}
 .hpnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:14px}
 .hpnav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 8px;border:1.5px solid light-dark(#13233f,#9fb3d6);border-radius:10px;background:var(--card);color:light-dark(#13233f,#e9eef6);font-weight:700;font-size:14px;line-height:1.3;text-align:center;text-decoration:none}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;box-shadow:0 4px 18px rgba(0,0,0,.25);z-index:9;max-width:90vw}
 @media(max-width:420px){.pw{font-size:22px}.acts{grid-template-columns:1fr 1fr}.acts #hide{grid-column:1/-1;min-height:44px;font-size:14px}}
+
+.pw .n{color:var(--num)}.pw .s{color:var(--sym)}
+.len input{accent-color:var(--selk)}.chk input{accent-color:var(--selk)}
+:focus-visible{outline-color:var(--selk)}
+.go{background:var(--go);color:var(--goink);border-color:var(--gob)}
+.pri{background:var(--card);color:var(--prik);border:2px solid var(--prib)}
+.toast{background:var(--toast)}
+.hpnav a{border-color:var(--prib);color:var(--prik)}
+h1 b{color:var(--hdacc)}
+header{background:var(--hd);color:var(--hdink)}
+:root{--bg:light-dark(#fcfdfd,#08201c);--card:light-dark(#fff,#0e2b27);--ink:light-dark(#0b3b35,#e3f5f1);--mut:light-dark(#35554f,#bcd8d2);--line:light-dark(#cde9e2,#1f4a43);--field:light-dark(#f3f8f7,#0b2421);
+--sel:light-dark(#e0f6f0,#10403a);--selk:light-dark(#0f8f7f,#5fe0c8);--num:light-dark(#0b6fb0,#86c8ff);--sym:light-dark(#b35c00,#ffc970);
+--go:#3fd0ae;--goink:#04382f;--gob:#2cc3a0;--prik:light-dark(#0b6f63,#c9f5ea);--prib:light-dark(#2bb39b,#5fe0c8);--toast:#0f8f7f;
+--hd:linear-gradient(135deg,#0f8f7f,#25b5a2);--hdink:#fff;--hdacc:#fff3a6}
 </style>
 </head>
 <body>
@@ -87,7 +105,7 @@ h3{font-size:17px;margin:0 0 10px}
 
 <main>
 <h2>強いパスワードを作る</h2>
-<p class="lead">開くと、その場で破られにくいパスワードができます。作るのはこの画面の中だけで、どこにも送らず、どこにも残しません。</p>
+<p class="lead">その場で、破られにくいパスワードを作ります。どこにも送らず、残しません。</p>
 
 <div class="card" aria-labelledby="h-made">
 <h3 id="h-made">できたパスワード</h3>
@@ -144,7 +162,7 @@ h3{font-size:17px;margin:0 0 10px}
 </div>
 
 <div class="card home"><b>ホーム画面に置くと、アプリのように使えます</b>
-<button class="btn go" id="inst" hidden>ホーム画面に置く</button>
+<button class="btn pri" id="inst" hidden>ホーム画面に置く</button>
 <p class="note" id="instNote">iPhone：Safari の共有ボタン →「ホーム画面に追加」。Android：Chrome のメニュー（︙）→「ホーム画面に追加」。一度開いておけば、電波の弱い所でも使えます。</p></div>
 <div role="navigation" class="hpnav" aria-label="株式会社ミコシヤのホームページ"><a href="/">ミコシヤの HP を見る</a><a href="/apps.html">ほかのアプリ・ゲーム</a></div>
 <p class="foot">パスワードはこの画面の中で作り、どこにも送らず、どこにも残しません。<br>画面を閉じると消えます。使う前に、コピーして貼り付けてください。<br>© 2026 株式会社ミコシヤ</p>
