@@ -260,3 +260,28 @@
 @media(min-width:1024px){.tv5-video{z-index:-3;object-position:center 14%}}
 @media(max-width:1023px){.tv5-stage{position:relative}.tv5-video{object-position:center 12%}}
 @media(prefers-reduced-motion:reduce){.tv5-video{display:none}}
+
+/* TOP の HERO の光（見本 2026-12-15）：1＝右上から斜めの光の筋がゆっくり横切る（強め）／2＝光の粒／3＝右上の光がゆっくり強く・弱くなる。
+   CSS だけ。左の文字の所と 5 人の顔には重ねない（横は右寄り・縦は上だけに見せる）。動きを減らす設定では出さない。
+   強さは --tv6-k（1＝ふつう・0.55＝弱め） */
+.tv5-stage{--tv6-k:1}
+.tv5-stage:before,.tv5-stage:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;mix-blend-mode:screen;
+ -webkit-mask-image:linear-gradient(90deg,transparent 54%,#000 68%),linear-gradient(180deg,#000 0,#000 12%,transparent 28%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent 54%,#000 68%),linear-gradient(180deg,#000 0,#000 12%,transparent 28%);mask-composite:intersect}
+/* 3：光のゆらぎ */
+.tv5-stage:before{background:radial-gradient(ellipse 42% 75% at 84% -10%,rgba(255,243,212,.9),rgba(255,236,196,.38) 46%,transparent 74%);opacity:calc(.45*var(--tv6-k));animation:tv6-glow 9s ease-in-out infinite alternate}
+@keyframes tv6-glow{from{opacity:calc(.22*var(--tv6-k))}to{opacity:calc(.75*var(--tv6-k))}}
+/* 1：光の筋（強め・細い芯＋やわらかい広がり。右から左へ 10 秒で横切り、6 秒あける） */
+.tv5-stage:after{background:linear-gradient(112deg,transparent 46.5%,rgba(255,253,240,.9) 49.4%,#fff 50%,rgba(255,253,240,.9) 50.6%,transparent 53.5%) no-repeat,linear-gradient(112deg,transparent 36%,rgba(255,244,214,.55) 50%,transparent 64%) no-repeat;background-size:46% 100%,46% 100%;background-position:170% 0,170% 0;opacity:0;animation:tv6-sweep 16s ease-in-out 1s infinite}
+@keyframes tv6-sweep{0%{background-position:170% 0,170% 0;opacity:0}10%{opacity:1}55%{opacity:1}62.5%{background-position:55% 0,55% 0;opacity:0}100%{background-position:55% 0,55% 0;opacity:0}}
+/* 2：光の粒（右上の天窓〜棚の上だけ。2 組・合わせて 15 粒が、ずらした時間でふわっと浮いては消える。顔の所までは下りない） */
+.tv6-dust{position:absolute;top:0;right:0;width:44%;height:27%;z-index:-2;pointer-events:none}
+.tv6-dust:before,.tv6-dust:after{content:"";position:absolute;inset:0;mix-blend-mode:screen;opacity:0;will-change:transform,opacity}
+.tv6-dust:before{animation:tv6-float 9s ease-in-out 0s infinite;background:radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.90) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 8% 70%/21px 21px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.85) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 31% 38%/16px 16px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.90) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 52% 76%/23px 23px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.85) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 74% 30%/16px 16px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.90) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 93% 64%/18px 18px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.85) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 17% 22%/18px 18px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.85) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 63% 18%/16px 16px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.90) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 86% 88%/21px 21px no-repeat}
+.tv6-dust:after{animation:tv6-float 10s ease-in-out 4.5s infinite;background:radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.90) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 40% 62%/21px 21px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.90) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 82% 82%/23px 23px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.85) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 97% 36%/16px 16px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.90) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 3% 44%/16px 16px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.85) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 24% 84%/21px 21px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.90) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 46% 26%/18px 18px no-repeat,radial-gradient(circle,#fff 0,#fff 9%,rgba(255,232,160,0.85) 24%,rgba(255,222,140,.28) 46%,transparent 70%) 68% 56%/23px 23px no-repeat}
+@keyframes tv6-float{0%{opacity:0;transform:translate(0,10px)}30%{opacity:.95}70%{opacity:.75}100%{opacity:0;transform:translate(-14px,-22px)}}
+/* スマホ：絵がふつうの並びなので、光が絵の後ろに回らないよう、この中で重ねる */
+@media(max-width:1023px){.tv5-stage{isolation:isolate}.tv6-dust{z-index:1;width:77%;height:28%;transform:scale(.6);transform-origin:100% 0}.tv6-dust:after{display:none}.tv5-stage:before,.tv5-stage:after{z-index:1;
+ -webkit-mask-image:linear-gradient(90deg,transparent 44%,#000 62%),linear-gradient(180deg,#000 0,#000 6%,transparent 18%);
+ mask-image:linear-gradient(90deg,transparent 44%,#000 62%),linear-gradient(180deg,#000 0,#000 6%,transparent 18%)}}
+@media(prefers-reduced-motion:reduce){.tv5-stage:before,.tv5-stage:after{content:none}.tv6-dust{display:none}}
