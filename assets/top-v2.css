@@ -252,3 +252,11 @@
 
 /* 下段の札の絵（平たい絵・横に 3 つの物）：枠の形が幅で変わっても物が切れないよう、絵を全部見せて余りは絵の地の色で埋める */
 .tv4-top{grid-template-rows:100%}.tv4-top img{object-fit:contain}
+
+/* TOP の HERO の動画（2026-12-15）：静止画と同じ最初のコマから始まる動画を上に重ねる（top-hero-video.js が入れる）。動きを減らす設定・データ節約では読み込まない */
+.tv5-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.tv5-stage.is-video .tv5-video{opacity:1}
+.tv5-stage.has-video .tv3-visual img{animation:none}
+@media(min-width:1024px){.tv5-video{z-index:-3;object-position:center 14%}}
+@media(max-width:1023px){.tv5-stage{position:relative}.tv5-video{object-position:center 12%}}
+@media(prefers-reduced-motion:reduce){.tv5-video{display:none}}
