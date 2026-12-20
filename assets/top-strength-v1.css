@@ -1,0 +1,19 @@
+/* TOP「MIKOSHIYAの強み」の 3 つを押すと、その強みの短い動画を窓で流す（2026-12-20 案）。帯の形と高さは変えない：ボタンは PC では見出しの右（1024〜1365 は列の右上に ▶ の丸だけ）・右下の相談箱の分だけ帯の右をあける／1023 以下では説明の下に置き、うしろの線の絵に重ねない。列のどこを押しても開く。動画は押すまで読み込まない */
+.tv2-strength-list li:has(.tv2-sv-btn){cursor:pointer;transition:background-color .2s ease}
+.tv2-strength-list li:has(.tv2-sv-btn):hover{background:rgba(255,209,42,.12)}
+.tv2-strength-list li:has(.tv2-sv-btn) h3{display:inline-block;vertical-align:middle}
+.tv2-sv-btn{position:relative;z-index:2;top:-2px;margin:10px 0 0 14px;vertical-align:middle;display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 6px;border:1px solid #0B6AA8;border-radius:999px;background:#fff;color:#0A1F3D;font:inherit;font-size:.8rem;font-weight:700;line-height:1.2;letter-spacing:.04em;white-space:nowrap;cursor:pointer;box-shadow:0 2px 8px rgba(10,31,61,.14);transition:background-color .2s ease,color .2s ease}
+.tv2-strength-list li:has(.tv2-sv-btn):hover .tv2-sv-btn,.tv2-sv-btn:focus-visible{background:#0A1F3D;color:#fff}
+.tv2-sv-btn:focus-visible{outline:3px solid var(--gold,#FFD12A);outline-offset:2px}
+.tv2-sv-play{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--gold,#FFD12A);color:#0A1F3D;font-size:.62rem;line-height:1;padding-left:2px;box-sizing:border-box}
+@media(min-width:1024px) and (max-height:960px){.tv2-sv-btn{top:0;margin:0 0 0 12px;padding:3px 12px 3px 4px;font-size:.74rem}.tv2-sv-play{width:20px;height:20px;font-size:.56rem}}
+@media(min-width:1024px){.tv2-strength-list:has(.tv2-sv-btn){padding-right:124px}}
+@media(max-width:1023px){.tv2-strength-list li:has(.tv2-sv-btn){display:flex;flex-direction:column;align-items:flex-start}.tv2-sv-btn{order:9;top:0;margin:12px 0 2px}}
+.tv2-sv-pop{padding:0;border:0;border-radius:18px;background:#050D1B;color:#fff;max-width:92vw;max-height:94vh;overflow:visible;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.tv2-sv-pop::backdrop{background:rgba(5,13,27,.74)}
+.tv2-sv-pop video{display:block;height:min(80vh,760px);aspect-ratio:9/16;width:auto;max-width:92vw;object-fit:cover;border-radius:18px 18px 0 0;background:#000}
+.tv2-sv-cap{margin:0;padding:10px 16px 12px;font-size:1.05rem;font-weight:800;letter-spacing:.04em;text-align:center}
+.tv2-sv-close{position:absolute;top:-16px;right:-16px;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#fff;color:#0A1F3D;font:inherit;font-size:1.4rem;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.tv2-sv-close:focus-visible{outline:3px solid var(--gold,#FFD12A);outline-offset:2px}
+@media(min-width:1024px) and (max-width:1365px){.tv2-sv-btn{position:absolute;top:3px;right:8px;gap:0;margin:0;padding:3px}.tv2-sv-txt{display:none}}
+@media(max-width:650px){.tv2-sv-close{top:8px;right:8px}}
