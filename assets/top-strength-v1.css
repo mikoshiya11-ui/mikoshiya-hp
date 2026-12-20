@@ -17,3 +17,12 @@
 .tv2-sv-close:focus-visible{outline:3px solid var(--gold,#FFD12A);outline-offset:2px}
 @media(min-width:1024px) and (max-width:1365px){.tv2-sv-btn{position:absolute;top:3px;right:8px;gap:0;margin:0;padding:3px}.tv2-sv-txt{display:none}}
 @media(max-width:650px){.tv2-sv-close{top:8px;right:8px}}
+/* 5 人の紹介の動画（2026-12-21 案）：TOP の 5 人の絵と ABOUT「チームでつくる」の絵の右下に小さなボタンを置き、強みの動画と同じ窓で流す。絵を押しても開く。顔・題名・ほかのボタン・相談箱にかからない右下に置く */
+.mk-team-video-btn{position:absolute;z-index:3;right:20px;bottom:18px;display:inline-flex;align-items:center;gap:8px;margin:0;padding:5px 14px 5px 6px;border:1px solid rgba(255,255,255,.75);border-radius:999px;background:rgba(10,31,61,.84);color:#fff;font:inherit;font-size:.82rem;font-weight:700;line-height:1.2;letter-spacing:.04em;white-space:nowrap;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3);transition:background-color .2s ease,color .2s ease}
+.mk-team-video-btn:hover,.mk-team-video-btn:focus-visible{background:#fff;color:#0A1F3D}
+.mk-team-video-btn:focus-visible{outline:3px solid var(--gold,#FFD12A);outline-offset:2px}
+.tv3-visual:has(~.mk-team-video-btn),.ab-team-img:has(~.mk-team-video-btn){cursor:pointer}
+@media(min-width:1024px){.tv1-hero:has(.mk-team-video-btn) .tv1-hero-copy{cursor:pointer}.tv1-hero:has(.mk-team-video-btn) .tv1-hero-copy>*{cursor:auto}}
+/* 5 人の紹介は字幕が左の端まであるので、幅の狭い画面でも左右を切らない */
+.tv2-sv-pop.mk-sv-fit video{height:min(80vh,760px,calc(92vw * 16 / 9))}
+@media(max-width:650px){.mk-team-video-btn{right:12px;bottom:12px;padding:4px 12px 4px 5px;font-size:.76rem}}
