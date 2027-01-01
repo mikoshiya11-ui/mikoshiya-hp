@@ -1,0 +1,20 @@
+/* TOP の CM「こんなこと、できます。」：絵の枠の中だけで流れる */
+#mk-cm{position:absolute;z-index:0;overflow:hidden;background:#000;container-type:size;cursor:pointer;color:#fff}
+#mk-cm .cmi{position:absolute;inset:0;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 72% 46%,#1c3a73 0,#0e1f42 52%,#081127 100%);visibility:hidden}
+#mk-cm .cmi:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.13) 0 1px,transparent 1px 3px)}
+#mk-cm .cml{position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1px;background:#fff;box-shadow:0 0 18px 5px rgba(190,225,255,.95),0 0 60px 12px rgba(120,180,255,.6);opacity:0;pointer-events:none}
+#mk-cm .cmt{position:absolute;left:4.5cqw;top:0;width:40cqw;height:100%;display:flex;flex-direction:column;justify-content:center;margin:0;font-weight:800;line-height:1.28;letter-spacing:.02em;font-feature-settings:"palt";text-shadow:0 2px 14px rgba(0,0,0,.45)}
+#mk-cm .cmt span{display:block;white-space:nowrap;font-size:min(3.7cqw,11cqh)}#mk-cm .cmt b{display:block;white-space:nowrap;font-size:min(5.1cqw,15cqh);font-weight:900;color:#ffd12a}
+#mk-cm .cmt i{display:block;width:min(9cqw,120px);height:5px;margin-top:3cqh;background:#ffd12a;border-radius:3px}
+#mk-cm .cma{position:absolute;right:2.5cqw;top:5cqh;width:52cqw;height:90cqh}
+#mk-cm .cma svg{display:block;width:100%;height:100%;overflow:visible}
+#mk-cm .cmv{position:absolute;right:0;top:0;width:58cqw;height:100%;object-fit:cover;-webkit-mask:linear-gradient(90deg,transparent 0,#000 16%);mask:linear-gradient(90deg,transparent 0,#000 16%);opacity:0}
+#mk-cm .cmp{position:absolute;right:3cqw;bottom:6cqh;width:50cqw;height:68cqh;display:flex;align-items:flex-end;justify-content:center;gap:.4cqw;visibility:hidden}#mk-cm .cmp img{display:block;height:100%;width:auto;min-width:0;max-width:20%;object-fit:contain;object-position:bottom}
+#mk-cm .cmg{position:absolute;left:4.5cqw;bottom:9cqh;width:min(23cqw,300px);height:auto;visibility:hidden}
+#mk-cm .cmt.mid{left:0;width:100%;align-items:center;text-align:center}#mk-cm .cmt.mid span{font-size:min(5cqw,15cqh)}#mk-cm .cmt.mid b{font-size:min(8cqw,24cqh)}
+#mk-cm .cmb{position:absolute;z-index:2;right:16px;top:14px;min-height:36px;padding:0 14px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(5,14,32,.72);color:#fff;font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;visibility:hidden}#mk-cm .cmb:hover{background:#fff;color:#0a1f3d}#mk-cm .cmb:focus-visible{outline:3px solid #ffd12a;outline-offset:2px}
+#mk-cm .cmq{position:absolute;left:0;bottom:0;height:3px;width:100%;transform-origin:0 50%;background:#ffd12a;visibility:hidden}
+/* スマホ・縦に長い枠：字が上・絵が下 */
+@container (max-aspect-ratio:13/10){#mk-cm .cmt{left:6cqw;width:88cqw;top:17cqh;height:auto;display:block}#mk-cm .cmt span{font-size:min(7.4cqw,6cqh)}#mk-cm .cmt b{font-size:min(10.4cqw,8cqh)}#mk-cm .cmt i{width:60px;margin-top:1.6cqh}#mk-cm .cma{left:3cqw;right:3cqw;width:auto;top:35cqh;height:54cqh}#mk-cm .cmv{width:100%;top:38cqh;height:62cqh;-webkit-mask:linear-gradient(180deg,transparent 0,#000 12%);mask:linear-gradient(180deg,transparent 0,#000 12%)}#mk-cm .cmp{left:3cqw;right:3cqw;width:auto;height:34cqh;bottom:25cqh}#mk-cm .cmg{left:22cqw;width:56cqw;bottom:13cqh}#mk-cm .cmt.mid{top:0;height:100%;display:flex}#mk-cm .cmt.mid span{font-size:min(7cqw,8cqh)}#mk-cm .cmt.mid b{font-size:min(8.8cqw,12cqh)}}
+@media(max-width:1023px){#mk-cm .cmb{top:80px}}
+@media(max-width:1023px) and (max-height:700px){#mk-cm .cmp{bottom:33cqh}#mk-cm .cmg{bottom:22cqh}}
