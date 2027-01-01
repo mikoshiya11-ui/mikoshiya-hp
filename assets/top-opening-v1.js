@@ -6,13 +6,13 @@
   /* 消した後 0.4 秒だけ透明で残し、押した指が下のボタンに当たらないようにする */
   function end() { var c = cv; cv = null; root.classList.remove('mk-op-on'); if (c) { c.style.cssText = 'display:block;position:fixed;left:0;top:0;width:100%;height:100%;z-index:9999;opacity:0'; setTimeout(function () { c.remove(); c.width = c.height = 0; free(); }, 400); } var v = document.querySelector('.tv5-video'); if (v && v.paused && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () { }); } }
   /* 大きい canvas を残さない */
-  function free() { [LF && LF.c, LM && LM.c, bk].forEach(function (x) { if (x) x.width = x.height = 0; }); LF = LM = bk = bc = ctx = null; S = []; tx = []; P = []; Q = {}; }
+  function free() { [LF && LF.c, LM && LM.c, AM, bk].forEach(function (x) { if (x) x.width = x.height = 0; }); LF = LM = AM = bk = bc = ctx = null; S = []; tx = []; P = []; Q = {}; }
   if (!cv) return;
   if (!D || !root.classList.contains('mk-op-on')) { end(); return; }
 
   /* 時間（ミリ秒）：ページ → 工場 → 5 人 → じわっと色へ。全部で 10 秒 */
   var T = { page: 150, fac: 1900, facEnd: 5000, man: 5000, done: 7700, open: 7900, last: 10000 };
-  var PAPER = '#0B2A5B', W, H, dpr, ctx, bk, bc, S = [], tx = [], guides = [], Q = {}, P = [], LF, LM, hero, scale, ox, oy, btn, copy, logo, pic = window.MK_OP_IMG || {}, t0 = 0, cut = 0, nw;
+  var PAPER = '#0B2A5B', W, H, dpr, ctx, bk, bc, S = [], tx = [], guides = [], Q = {}, P = [], LF, LM, AM, hero, scale, ox, oy, btn, copy, logo, pic = window.MK_OP_IMG || {}, t0 = 0, cut = 0, nw;
 
   function box(e) { var r = e.getBoundingClientRect(); return r.width > 2 && r.height > 2 && r.top < H && r.bottom > 0 ? r : null; }
   function shown(e) { for (var n = e; n && n !== document.body; n = n.parentElement) { var s = getComputedStyle(n); if (s.display === 'none' || s.visibility === 'hidden' || +s.opacity === 0) return false; } return true; }
@@ -97,7 +97,7 @@
     /* 工場と 5 人 */
     var be = document.querySelector('.mk-team-video-btn'), ce = document.querySelector('.tv3-copy'), rg; btn = be ? box(be) : null; copy = null;
     if (!narrow && ce) { rg = document.createRange(); rg.selectNodeContents(ce); copy = rg.getBoundingClientRect(); }
-    LF = layer(.78, 1.05); LM = layer(1, 1.5);
+    LF = layer(.78, 1.05); AM = fit(pic.man); LM = layer(1, 1.5, AM);
     var vis = function (p) { for (var i = 0; i < p.length; i += 2) if (p[i] > hero.left - 5 && p[i] < hero.right + 5 && p[i + 1] > hero.top - 5 && p[i + 1] < hero.bottom + 5) return true; return false; };
     function load(t) { return t.split('~').map(function (l) { return dec(l, f); }).filter(vis).map(function (p) { var L = 0, c = [0]; for (var i = 2; i < p.length; i += 2) { L += Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]); c.push(L); } var n = p.length; return { p: p, c: c, L: L, x: (p[0] + p[n - 2]) / 2, y: Math.min(p[1], p[n - 1]) }; }); }
     /* 工場：長い線を引くペン 5 本と、細かい所を描くペン 9 本 */
@@ -124,7 +124,10 @@
     P.push({ l: l, q: o, L: z, a: a, b: b, at: 0, i: 0 });
   }
   /* 工場・5 人の線を描く層 */
-  function layer(al, lw) { var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = cv.width; c.height = cv.height; x.lineJoin = x.lineCap = 'round'; x.lineWidth = lw * Math.max(.5, Math.min(1.15, scale)) * dpr; x.strokeStyle = '#E2F1FF'; return { c: c, x: x, al: al }; }
+  function sheet() { var c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; return c; }
+  function layer(al, lw, art) { var c = sheet(), x = c.getContext('2d'); x.lineJoin = x.lineCap = 'round'; x.lineWidth = (art ? Math.max(3, 7 * scale) : lw * Math.max(.5, Math.min(1.15, scale))) * dpr; x.strokeStyle = art ? x.createPattern(art, 'no-repeat') : '#E2F1FF'; return { c: c, x: x, al: al, art: art }; }
+  /* 5 人の線画を画面の大きさに合わせる。ペンが通った所だけ現れる */
+  function fit(i) { if (!i || !i.complete || !i.naturalWidth) return null; var c = sheet(), x = c.getContext('2d'); x.scale(dpr, dpr); x.imageSmoothingQuality = 'high'; x.drawImage(i, ox, oy, 1672 * scale, 941 * scale); return c; }
   /* ペンを今の時刻まで進める。通った所だけ線が残る */
   function go1(o, t) {
     var to = o.L * Math.max(0, Math.min(1, (t - o.a) / (o.b - o.a))), x = o.l.x, s, p, c, j, u, v; if (to <= o.at) return; x.beginPath();
@@ -166,6 +169,7 @@
     var live = [];
     S.concat(tx).forEach(function (s) { if (s.done) return; var u = (t - s.t) / s.d; if (u <= 0) return; if (u >= 1 && !s.fill && s.t < T.man) { s.p ? pen(bc, s, 1) : chr(bc, s, 1); s.done = true; } else if (s.t < T.man || t >= T.man) live.push([s, Math.min(1, u)]); });
     P.forEach(function (o) { go1(o, t); });
+    if (AM && t >= T.done - 150) { LM.x.clearRect(0, 0, cv.width, cv.height); LM.x.drawImage(AM, 0, 0); AM.width = AM.height = 0; AM = null; }
     ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = 1; ctx.drawImage(bk, 0, 0, W, H);
     guides.forEach(function (g) { var u = Math.min(1, Math.max(0, (t / 3 - g.t) / 460)), o = .34 * (1 - Math.min(1, Math.max(0, (t / 3 - 900) / 900)) * .75); if (!u) return; u = ease(u); ctx.strokeStyle = 'rgba(150,205,255,' + o + ')'; ctx.lineWidth = 1; ctx.beginPath(); var M = g.v ? H : W, a = g.r ? M : 0, b = g.r ? M * (1 - u) : M * u; g.v ? (ctx.moveTo(g.x, a), ctx.lineTo(g.x, b)) : (ctx.moveTo(a, g.x), ctx.lineTo(b, g.x)); ctx.stroke(); });
     if (t > T.fac) put(ctx, LF, 1);
@@ -186,8 +190,10 @@
   ['pointerdown', 'keydown', 'wheel', 'touchmove'].forEach(function (n) { window.addEventListener(n, skip, { passive: true, once: true }); });
   window.addEventListener('resize', function () { if (cv && Math.abs(root.clientWidth - W) > 2) end(); });
   function go() { if (!cv) return; if (window.scrollY > 10) { end(); return; } try { var b0 = performance.now(); build(); window.MK_OP_INFO = { ms: Math.round(performance.now() - b0), at: Math.round(b0), logo: !!logo, S: S.length, tx: tx.length, g: guides.length, P: P.length }; requestAnimationFrame(frame); } catch (e) { console.error(e); end(); } }
-  var need = [document.querySelector('.tv3-visual img'), pic.mask].filter(function (i) { return i && !i.complete; }), once = false;
+  var need = [document.querySelector('.tv3-visual img'), pic.man, pic.mask].filter(function (i) { return i && !i.complete; }), once = false;
   function st() { if (!once) { once = true; go(); } }
-  function chk() { if (need.every(function (i) { return i.complete; })) st(); }
+  function chk() { if (window.MK_OP_DOM && need.every(function (i) { return i.complete; })) st(); }
   need.forEach(function (i) { i.addEventListener('load', chk); i.addEventListener('error', chk); }); setTimeout(st, 900); chk();
+  /* 後から出るボタン（QR・相談箱）がそろってから描き始める */
+  document.addEventListener('DOMContentLoaded', function () { setTimeout(chk, 0); });
 })();
